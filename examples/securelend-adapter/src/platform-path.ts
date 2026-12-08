@@ -1,11 +1,19 @@
 import type { RunRequest, UnderwritingSubmission } from "@uwbench/protocol";
+import { ToolClient } from "@uwbench/tool-runtime";
 import { loadCasePackage, type CasePackage, type CasePolicyRule } from "./case-package.js";
 import { asRecord } from "./mcp-client.js";
+import {
+  createFidusPlatformBridge,
+  runPrincipalAgencyFlow,
+  tryLoadPrincipalAgencyCase,
+  type FidusGovernanceTrace,
+} from "./principal-agency.js";
 import { mapChatPathToSubmission } from "./submission-map.js";
 
 export interface PlatformPathConfig {
   baseUrl: string;
   actor: string;
+  operatorTenantId?: string;
   fetchImpl?: typeof fetch;
 }
 
@@ -14,6 +22,7 @@ export interface PlatformPathRunResult {
   workspaceId: string;
   workspaceName: string;
   decision: string;
+  fidusGovernance?: FidusGovernanceTrace;
 }
 
 const DECISIONS = new Set([
@@ -143,7 +152,41 @@ export async function runPlatformPath(
 ): Promise<PlatformPathRunResult> {
   throwIfAborted(signal);
   const fetchImpl = config.fetchImpl ?? fetch;
-  const pkg = await loadCasePackage(request, fetchImpl, discoveryHint);
+  const toolClient = new ToolClient({
+    url: request.toolGateway.url,
+    bearerToken: request.toolGateway.bearerToken,
+    maxToolCalls: request.limits.maxToolCalls,
+    fetchImpl,
+  });
+  const principalCase = await tryLoadPrincipalAgencyCase(toolClient);
+  if (principalCase) {
+    throwIfAborted(signal);
+    const bridge = createFidusPlatformBridge({
+      baseUrl: config.baseUrl,
+      actor: config.actor,
+      ...(config.operatorTenantId
+        ? { operatorTenantId: config.operatorTenantId }
+        : {}),
+      fetchImpl,
+      ...(signal ? { signal } : {}),
+    });
+    const result = await runPrincipalAgencyFlow(
+      request,
+      toolClient,
+      principalCase,
+      bridge,
+    );
+    return {
+      submission: result.submission,
+      workspaceId: result.workspaceId,
+      workspaceName: result.workspaceName,
+      decision: result.decision,
+      ...(result.fidusGovernance
+        ? { fidusGovernance: result.fidusGovernance }
+        : {}),
+    };
+  }
+  const pkg = await loadCasePackage(request, fetchImpl, discoveryHint, toolClient);
   throwIfAborted(signal);
   const tenantId = tenantForCase(request.caseId);
   const caseId = request.caseId;
