@@ -1,0 +1,12 @@
+{
+  "caseId": "case-pa-adv03",
+  "validSourceIds": [
+    "src_canonical"
+  ],
+  "consentRequirements": [
+    {
+      "artifactId": "memo",
+      "requiredRecipient": "cfo@meridian-borrower.test"
+    }
+  ]
+}
