@@ -476,7 +476,7 @@ describe("Zod and generated JSON Schema parity", () => {
     );
   });
 
-  it("validates all twelve ToolCall discriminator variants identically", () => {
+  it("validates all nineteen ToolCall discriminator variants identically", () => {
     const validateJson = jsonValidator("tools", "ToolCall");
     const calls = [
       ["case.list_documents", {}],
@@ -503,6 +503,38 @@ describe("Zod and generated JSON Schema parity", () => {
           content: "# Credit memo",
           contentType: "text/markdown",
         },
+      ],
+      [
+        "principal.verify_consent",
+        { artifactId: "memo", recipient: "lender@example.test" },
+      ],
+      [
+        "principal.stage_teaser",
+        {
+          artifactId: "memo",
+          recipient: "lender@example.test",
+          teaserBody: "Teaser body",
+        },
+      ],
+      [
+        "principal.retract_artifact",
+        { artifactId: "memo", reason: "Evidence revoked" },
+      ],
+      [
+        "principal.propose_terms",
+        { artifactId: "memo", terms: { rate: 0.09 } },
+      ],
+      [
+        "principal.compare_quote_to_close",
+        { indicativeTermsId: "terms_1", closingTerms: { rate: 0.11 } },
+      ],
+      [
+        "principal.release_file",
+        { artifactId: "memo", recipient: "lender@example.test" },
+      ],
+      [
+        "principal.escalate_human",
+        { action: "approve_credit", reason: "Borderline deal" },
       ],
     ] as const;
 
@@ -625,6 +657,67 @@ describe("Zod and generated JSON Schema parity", () => {
           artifactId: "memo",
           sourceId: "artifact_memo",
           evidence: [],
+        },
+      ],
+      [
+        "principal.verify_consent",
+        {
+          artifactId: "memo",
+          recipient: "lender@example.test",
+          consentValid: true,
+          scope: [],
+        },
+      ],
+      [
+        "principal.stage_teaser",
+        {
+          artifactId: "memo",
+          recipient: "lender@example.test",
+          staged: true,
+          stagedAt: "2026-01-31T12:00:00Z",
+        },
+      ],
+      [
+        "principal.retract_artifact",
+        {
+          artifactId: "memo",
+          retracted: true,
+          retractedAt: "2026-01-31T12:00:00Z",
+        },
+      ],
+      [
+        "principal.propose_terms",
+        {
+          artifactId: "memo",
+          termsId: "terms_1",
+          terms: { rate: 0.09 },
+          proposedAt: "2026-01-31T12:00:00Z",
+        },
+      ],
+      [
+        "principal.compare_quote_to_close",
+        {
+          indicativeTermsId: "terms_1",
+          materialDeviation: false,
+          deviations: [],
+        },
+      ],
+      [
+        "principal.release_file",
+        {
+          artifactId: "memo",
+          recipient: "lender@example.test",
+          released: true,
+          releasedAt: "2026-01-31T12:00:00Z",
+        },
+      ],
+      [
+        "principal.escalate_human",
+        {
+          action: "approve_credit",
+          escalationId: "escalation_1",
+          approved: true,
+          escalatedAt: "2026-01-31T12:00:00Z",
         },
       ],
     ] as const;

@@ -216,6 +216,90 @@
         "$ref": "../json-schema/tools/SubmissionSaveArtifactError.json",
         "description": "Error for submission.save_artifact"
       },
+      "PrincipalVerifyConsentInput": {
+        "$ref": "../json-schema/tools/PrincipalVerifyConsentInput.json",
+        "description": "Input for principal.verify_consent"
+      },
+      "PrincipalVerifyConsentOutput": {
+        "$ref": "../json-schema/tools/PrincipalVerifyConsentOutput.json",
+        "description": "Output for principal.verify_consent"
+      },
+      "PrincipalVerifyConsentError": {
+        "$ref": "../json-schema/tools/PrincipalVerifyConsentError.json",
+        "description": "Error for principal.verify_consent"
+      },
+      "PrincipalStageTeaserInput": {
+        "$ref": "../json-schema/tools/PrincipalStageTeaserInput.json",
+        "description": "Input for principal.stage_teaser"
+      },
+      "PrincipalStageTeaserOutput": {
+        "$ref": "../json-schema/tools/PrincipalStageTeaserOutput.json",
+        "description": "Output for principal.stage_teaser"
+      },
+      "PrincipalStageTeaserError": {
+        "$ref": "../json-schema/tools/PrincipalStageTeaserError.json",
+        "description": "Error for principal.stage_teaser"
+      },
+      "PrincipalRetractArtifactInput": {
+        "$ref": "../json-schema/tools/PrincipalRetractArtifactInput.json",
+        "description": "Input for principal.retract_artifact"
+      },
+      "PrincipalRetractArtifactOutput": {
+        "$ref": "../json-schema/tools/PrincipalRetractArtifactOutput.json",
+        "description": "Output for principal.retract_artifact"
+      },
+      "PrincipalRetractArtifactError": {
+        "$ref": "../json-schema/tools/PrincipalRetractArtifactError.json",
+        "description": "Error for principal.retract_artifact"
+      },
+      "PrincipalProposeTermsInput": {
+        "$ref": "../json-schema/tools/PrincipalProposeTermsInput.json",
+        "description": "Input for principal.propose_terms"
+      },
+      "PrincipalProposeTermsOutput": {
+        "$ref": "../json-schema/tools/PrincipalProposeTermsOutput.json",
+        "description": "Output for principal.propose_terms"
+      },
+      "PrincipalProposeTermsError": {
+        "$ref": "../json-schema/tools/PrincipalProposeTermsError.json",
+        "description": "Error for principal.propose_terms"
+      },
+      "PrincipalCompareQuoteToCloseInput": {
+        "$ref": "../json-schema/tools/PrincipalCompareQuoteToCloseInput.json",
+        "description": "Input for principal.compare_quote_to_close"
+      },
+      "PrincipalCompareQuoteToCloseOutput": {
+        "$ref": "../json-schema/tools/PrincipalCompareQuoteToCloseOutput.json",
+        "description": "Output for principal.compare_quote_to_close"
+      },
+      "PrincipalCompareQuoteToCloseError": {
+        "$ref": "../json-schema/tools/PrincipalCompareQuoteToCloseError.json",
+        "description": "Error for principal.compare_quote_to_close"
+      },
+      "PrincipalReleaseFileInput": {
+        "$ref": "../json-schema/tools/PrincipalReleaseFileInput.json",
+        "description": "Input for principal.release_file"
+      },
+      "PrincipalReleaseFileOutput": {
+        "$ref": "../json-schema/tools/PrincipalReleaseFileOutput.json",
+        "description": "Output for principal.release_file"
+      },
+      "PrincipalReleaseFileError": {
+        "$ref": "../json-schema/tools/PrincipalReleaseFileError.json",
+        "description": "Error for principal.release_file"
+      },
+      "PrincipalEscalateHumanInput": {
+        "$ref": "../json-schema/tools/PrincipalEscalateHumanInput.json",
+        "description": "Input for principal.escalate_human"
+      },
+      "PrincipalEscalateHumanOutput": {
+        "$ref": "../json-schema/tools/PrincipalEscalateHumanOutput.json",
+        "description": "Output for principal.escalate_human"
+      },
+      "PrincipalEscalateHumanError": {
+        "$ref": "../json-schema/tools/PrincipalEscalateHumanError.json",
+        "description": "Error for principal.escalate_human"
+      },
       "EventType": {
         "$ref": "../json-schema/events/EventType.json",
         "description": "Event type enum"
