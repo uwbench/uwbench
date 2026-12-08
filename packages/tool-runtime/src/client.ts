@@ -4,6 +4,7 @@ import {
   ToolFailureResultSchema,
   ToolResultSchema,
   isValidToolName,
+  type MidRunEventNotification,
   type ToolName,
 } from "@uwbench/protocol";
 
@@ -66,6 +67,7 @@ export class ToolClient {
   readonly advertisedTools: ReadonlySet<string>;
   readonly maxToolCalls: number;
   readonly calls: ToolCallRecord[] = [];
+  readonly midRunEvents: MidRunEventNotification[] = [];
 
   private readonly bearerToken: string;
   private readonly maxRetries: number;
@@ -227,7 +229,14 @@ export class ToolClient {
     const parsed = ToolResultSchema.safeParse(body);
     if (parsed.success) {
       if (parsed.data.ok === true) {
-        return (parsed.data as { result: Record<string, unknown> }).result;
+        const successEnvelope = parsed.data as {
+          result: Record<string, unknown>;
+          midRunEvents?: MidRunEventNotification[];
+        };
+        if (successEnvelope.midRunEvents?.length) {
+          this.midRunEvents.push(...successEnvelope.midRunEvents);
+        }
+        return successEnvelope.result;
       }
       const failure = ToolFailureResultSchema.parse(parsed.data);
       throw new ToolClientError(failure.error.code, failure.error.message, {

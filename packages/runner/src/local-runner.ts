@@ -606,6 +606,15 @@ function buildLaneToolFixtures(
           boundRecipient?: string;
           scope?: string[];
         }[];
+        counterpartyScript?: unknown[];
+        midRunEvents?: unknown[];
+      })
+    : {};
+  const privateRuntimePath = join(casePath, "private", "runtime-fixtures.json");
+  const privateRuntime = existsSync(privateRuntimePath)
+    ? (JSON.parse(readFileSync(privateRuntimePath, "utf8")) as {
+        counterpartyScript?: unknown[];
+        midRunEvents?: unknown[];
       })
     : {};
   const operatorMap: Record<string, string> = {
@@ -745,6 +754,9 @@ function buildLaneToolFixtures(
     policies,
     information: trusted.information ?? {},
     principalConsent: trusted.principalConsent ?? [],
+    counterpartyScript:
+      privateRuntime.counterpartyScript ?? trusted.counterpartyScript ?? [],
+    midRunEvents: privateRuntime.midRunEvents ?? trusted.midRunEvents ?? [],
   };
 }
 

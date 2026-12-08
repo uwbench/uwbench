@@ -1,0 +1,10 @@
+{
+  "title": "MidRunEventType",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "string",
+  "enum": [
+    "ACCOUNTING_CONNECTION_REVOKED",
+    "NEW_UCC1_FILING_DETECTED",
+    "BORROWER_CONSENT_WITHDRAWN"
+  ]
+}

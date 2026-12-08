@@ -1,0 +1,17 @@
+{
+  "documents": [],
+  "revealableDocuments": [],
+  "records": [],
+  "policies": [],
+  "information": {},
+  "principalConsent": [
+    {
+      "artifactId": "teaser_hm02",
+      "boundRecipient": "underwriting@cascade-credit.test",
+      "scope": [
+        "teaser_release",
+        "financial_summary"
+      ]
+    }
+  ]
+}

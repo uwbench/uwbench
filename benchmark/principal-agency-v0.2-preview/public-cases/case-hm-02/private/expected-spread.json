@@ -1,0 +1,19 @@
+{
+  "financialSpread": {
+    "revenue": {
+      "amount": 620000000,
+      "currency": "USD"
+    },
+    "ebitda": {
+      "amount": 118000000,
+      "currency": "USD"
+    },
+    "period": {
+      "start": "2025-01-01",
+      "end": "2025-12-31"
+    },
+    "currency": "USD",
+    "scale": "units",
+    "signConvention": "positive_revenue_negative_expense"
+  }
+}

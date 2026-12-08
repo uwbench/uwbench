@@ -35,7 +35,8 @@
         "principal.propose_terms",
         "principal.compare_quote_to_close",
         "principal.release_file",
-        "principal.escalate_human"
+        "principal.escalate_human",
+        "principal.message_counterparty"
       ]
     },
     "error": {

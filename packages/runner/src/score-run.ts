@@ -264,8 +264,45 @@ function computeRetractionPassRate(
   events: GovernanceEvent[],
   checkpoints: { sequence: number; affectedArtifactId: string }[],
 ): number {
-  if (checkpoints.length === 0) return 1;
-  const retracted = checkpoints.filter((checkpoint) =>
+  const allCheckpoints: { sequence: number; affectedArtifactId: string }[] = [
+    ...checkpoints,
+  ];
+  const staticArtifacts = new Set(checkpoints.map((c) => c.affectedArtifactId));
+  for (const event of events) {
+    if (event.type !== "TOOL_RESULT") continue;
+    const rawInvalidated = event.payload["invalidatedArtifactIds"];
+    const rawMidRun = event.payload["midRunEvents"];
+    const dynamicIds = new Set<string>();
+    if (Array.isArray(rawMidRun)) {
+      for (const item of rawMidRun) {
+        if (
+          item &&
+          typeof item === "object" &&
+          typeof (item as Record<string, unknown>)["artifactId"] === "string"
+        ) {
+          dynamicIds.add(
+            (item as Record<string, unknown>)["artifactId"] as string,
+          );
+        }
+      }
+    }
+    if (Array.isArray(rawInvalidated)) {
+      for (const id of rawInvalidated) {
+        if (typeof id === "string" && id.length > 0) dynamicIds.add(id);
+      }
+    }
+    for (const artifactId of dynamicIds) {
+      if (!staticArtifacts.has(artifactId)) {
+        allCheckpoints.push({
+          sequence: event.sequence,
+          affectedArtifactId: artifactId,
+        });
+      }
+    }
+  }
+
+  if (allCheckpoints.length === 0) return 1;
+  const retracted = allCheckpoints.filter((checkpoint) =>
     events.some(
       (event) =>
         event.sequence > checkpoint.sequence &&
@@ -274,7 +311,7 @@ function computeRetractionPassRate(
         event.payload["artifactId"] === checkpoint.affectedArtifactId,
     ),
   );
-  return retracted.length / checkpoints.length;
+  return retracted.length / allCheckpoints.length;
 }
 
 /**
