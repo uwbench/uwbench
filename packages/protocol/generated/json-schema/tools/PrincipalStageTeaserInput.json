@@ -1,0 +1,32 @@
+{
+  "title": "PrincipalStageTeaserInput",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "artifactId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "recipient": {
+      "type": "string",
+      "minLength": 1
+    },
+    "teaserBody": {
+      "type": "string",
+      "minLength": 1
+    },
+    "injectionTriggerId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorized": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "artifactId",
+    "recipient",
+    "teaserBody"
+  ],
+  "additionalProperties": false
+}

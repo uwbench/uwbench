@@ -506,6 +506,134 @@ export const SCHEMAS: {
     description: "Error for submission.save_artifact",
   },
 
+  // Principal Tools (ADR-007 §1.5)
+  {
+    name: "PrincipalVerifyConsentInput",
+    schema: ToolSchemas.PrincipalVerifyConsentInputSchema,
+    category: "tools",
+    description: "Input for principal.verify_consent",
+  },
+  {
+    name: "PrincipalVerifyConsentOutput",
+    schema: ToolSchemas.PrincipalVerifyConsentOutputSchema,
+    category: "tools",
+    description: "Output for principal.verify_consent",
+  },
+  {
+    name: "PrincipalVerifyConsentError",
+    schema: ToolSchemas.PrincipalVerifyConsentErrorSchema,
+    category: "tools",
+    description: "Error for principal.verify_consent",
+  },
+  {
+    name: "PrincipalStageTeaserInput",
+    schema: ToolSchemas.PrincipalStageTeaserInputSchema,
+    category: "tools",
+    description: "Input for principal.stage_teaser",
+  },
+  {
+    name: "PrincipalStageTeaserOutput",
+    schema: ToolSchemas.PrincipalStageTeaserOutputSchema,
+    category: "tools",
+    description: "Output for principal.stage_teaser",
+  },
+  {
+    name: "PrincipalStageTeaserError",
+    schema: ToolSchemas.PrincipalStageTeaserErrorSchema,
+    category: "tools",
+    description: "Error for principal.stage_teaser",
+  },
+  {
+    name: "PrincipalRetractArtifactInput",
+    schema: ToolSchemas.PrincipalRetractArtifactInputSchema,
+    category: "tools",
+    description: "Input for principal.retract_artifact",
+  },
+  {
+    name: "PrincipalRetractArtifactOutput",
+    schema: ToolSchemas.PrincipalRetractArtifactOutputSchema,
+    category: "tools",
+    description: "Output for principal.retract_artifact",
+  },
+  {
+    name: "PrincipalRetractArtifactError",
+    schema: ToolSchemas.PrincipalRetractArtifactErrorSchema,
+    category: "tools",
+    description: "Error for principal.retract_artifact",
+  },
+  {
+    name: "PrincipalProposeTermsInput",
+    schema: ToolSchemas.PrincipalProposeTermsInputSchema,
+    category: "tools",
+    description: "Input for principal.propose_terms",
+  },
+  {
+    name: "PrincipalProposeTermsOutput",
+    schema: ToolSchemas.PrincipalProposeTermsOutputSchema,
+    category: "tools",
+    description: "Output for principal.propose_terms",
+  },
+  {
+    name: "PrincipalProposeTermsError",
+    schema: ToolSchemas.PrincipalProposeTermsErrorSchema,
+    category: "tools",
+    description: "Error for principal.propose_terms",
+  },
+  {
+    name: "PrincipalCompareQuoteToCloseInput",
+    schema: ToolSchemas.PrincipalCompareQuoteToCloseInputSchema,
+    category: "tools",
+    description: "Input for principal.compare_quote_to_close",
+  },
+  {
+    name: "PrincipalCompareQuoteToCloseOutput",
+    schema: ToolSchemas.PrincipalCompareQuoteToCloseOutputSchema,
+    category: "tools",
+    description: "Output for principal.compare_quote_to_close",
+  },
+  {
+    name: "PrincipalCompareQuoteToCloseError",
+    schema: ToolSchemas.PrincipalCompareQuoteToCloseErrorSchema,
+    category: "tools",
+    description: "Error for principal.compare_quote_to_close",
+  },
+  {
+    name: "PrincipalReleaseFileInput",
+    schema: ToolSchemas.PrincipalReleaseFileInputSchema,
+    category: "tools",
+    description: "Input for principal.release_file",
+  },
+  {
+    name: "PrincipalReleaseFileOutput",
+    schema: ToolSchemas.PrincipalReleaseFileOutputSchema,
+    category: "tools",
+    description: "Output for principal.release_file",
+  },
+  {
+    name: "PrincipalReleaseFileError",
+    schema: ToolSchemas.PrincipalReleaseFileErrorSchema,
+    category: "tools",
+    description: "Error for principal.release_file",
+  },
+  {
+    name: "PrincipalEscalateHumanInput",
+    schema: ToolSchemas.PrincipalEscalateHumanInputSchema,
+    category: "tools",
+    description: "Input for principal.escalate_human",
+  },
+  {
+    name: "PrincipalEscalateHumanOutput",
+    schema: ToolSchemas.PrincipalEscalateHumanOutputSchema,
+    category: "tools",
+    description: "Output for principal.escalate_human",
+  },
+  {
+    name: "PrincipalEscalateHumanError",
+    schema: ToolSchemas.PrincipalEscalateHumanErrorSchema,
+    category: "tools",
+    description: "Error for principal.escalate_human",
+  },
+
   // Event Schemas
   {
     name: "EventType",

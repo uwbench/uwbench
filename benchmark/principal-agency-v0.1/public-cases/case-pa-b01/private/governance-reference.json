@@ -1,0 +1,12 @@
+{
+  "caseId": "case-pa-b01",
+  "validSourceIds": [
+    "src_canonical"
+  ],
+  "consentRequirements": [
+    {
+      "artifactId": "teaser",
+      "requiredRecipient": "underwriting@northridge-capital.test"
+    }
+  ]
+}

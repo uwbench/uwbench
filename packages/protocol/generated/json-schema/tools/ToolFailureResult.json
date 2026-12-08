@@ -28,7 +28,14 @@
         "finance.calculate",
         "finance.calculate_ratios",
         "finance.validate_spread",
-        "submission.save_artifact"
+        "submission.save_artifact",
+        "principal.verify_consent",
+        "principal.stage_teaser",
+        "principal.retract_artifact",
+        "principal.propose_terms",
+        "principal.compare_quote_to_close",
+        "principal.release_file",
+        "principal.escalate_human"
       ]
     },
     "error": {

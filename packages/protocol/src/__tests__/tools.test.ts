@@ -555,8 +555,8 @@ describe("Submission Tool Schemas", () => {
 });
 
 describe("Tool Registry", () => {
-  it("contains exactly 12 tools", () => {
-    expect(Object.keys(TOOL_SCHEMAS).length).toBe(12);
+  it("contains exactly 19 tools", () => {
+    expect(Object.keys(TOOL_SCHEMAS).length).toBe(19);
   });
 
   it("has all required case tools", () => {
@@ -583,6 +583,16 @@ describe("Tool Registry", () => {
     expect(TOOL_SCHEMAS["submission.save_artifact"]).toBeDefined();
   });
 
+  it("has all required principal tools", () => {
+    expect(TOOL_SCHEMAS["principal.verify_consent"]).toBeDefined();
+    expect(TOOL_SCHEMAS["principal.stage_teaser"]).toBeDefined();
+    expect(TOOL_SCHEMAS["principal.retract_artifact"]).toBeDefined();
+    expect(TOOL_SCHEMAS["principal.propose_terms"]).toBeDefined();
+    expect(TOOL_SCHEMAS["principal.compare_quote_to_close"]).toBeDefined();
+    expect(TOOL_SCHEMAS["principal.release_file"]).toBeDefined();
+    expect(TOOL_SCHEMAS["principal.escalate_human"]).toBeDefined();
+  });
+
   it("each tool has input, output, and error schemas", () => {
     for (const [_name, schema] of Object.entries(TOOL_SCHEMAS)) {
       expect(schema.shape.input).toBeDefined();
@@ -591,8 +601,8 @@ describe("Tool Registry", () => {
     }
   });
 
-  it("TOOL_NAMES includes all 12 tools", () => {
-    expect(TOOL_NAMES.length).toBe(12);
+  it("TOOL_NAMES includes all 19 tools", () => {
+    expect(TOOL_NAMES.length).toBe(19);
     for (const name of TOOL_NAMES) {
       expect(isValidToolName(name)).toBe(true);
     }
@@ -600,7 +610,7 @@ describe("Tool Registry", () => {
 
   it("TOOL_CATEGORIES covers all tools", () => {
     const allCategorized = Object.values(TOOL_CATEGORIES).flat();
-    expect(allCategorized.length).toBe(12);
+    expect(allCategorized.length).toBe(19);
     for (const name of TOOL_NAMES) {
       expect(allCategorized).toContain(name);
     }
@@ -611,12 +621,14 @@ describe("Tool Registry", () => {
     expect(getToolCategory("policy.search")).toBe("policy");
     expect(getToolCategory("finance.calculate")).toBe("finance");
     expect(getToolCategory("submission.save_artifact")).toBe("submission");
+    expect(getToolCategory("principal.verify_consent")).toBe("principal");
     expect(getToolCategory("unknown.tool")).toBeUndefined();
   });
 
   it("isValidToolName returns true for valid tools", () => {
     expect(isValidToolName("case.list_documents")).toBe(true);
     expect(isValidToolName("finance.calculate_ratios")).toBe(true);
+    expect(isValidToolName("principal.escalate_human")).toBe(true);
   });
 
   it("isValidToolName returns false for invalid tools", () => {
@@ -681,6 +693,13 @@ describe("Tool Name Exact Matching", () => {
     "finance.calculate_ratios",
     "finance.validate_spread",
     "submission.save_artifact",
+    "principal.verify_consent",
+    "principal.stage_teaser",
+    "principal.retract_artifact",
+    "principal.propose_terms",
+    "principal.compare_quote_to_close",
+    "principal.release_file",
+    "principal.escalate_human",
   ];
 
   for (const name of expectedNames) {
@@ -689,7 +708,7 @@ describe("Tool Name Exact Matching", () => {
     });
   }
 
-  it("has no extra tool names beyond the 12 expected", () => {
+  it("has no extra tool names beyond the 19 expected", () => {
     const actualNames = Object.keys(TOOL_SCHEMAS).sort();
     expect(actualNames).toEqual(expectedNames.sort());
   });

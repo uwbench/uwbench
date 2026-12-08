@@ -15,7 +15,7 @@ import {
   type FinancialSpread,
 } from "../../../packages/protocol/dist/index.js";
 
-interface RecordResult {
+export interface RecordResult {
   sourceId: string;
   record: Record<string, unknown>;
 }
@@ -37,7 +37,7 @@ interface BorrowerProfile {
   years_in_business: number;
 }
 
-async function callTool(
+export async function callTool(
   url: string,
   token: string,
   name: ToolName,

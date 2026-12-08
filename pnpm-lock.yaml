@@ -366,6 +366,9 @@ importers:
       '@uwbench/scorer-financial':
         specifier: workspace:*
         version: link:../scorer-financial
+      '@uwbench/scorer-governance':
+        specifier: workspace:*
+        version: link:../scorer-governance
       '@uwbench/scorer-policy':
         specifier: workspace:*
         version: link:../scorer-policy

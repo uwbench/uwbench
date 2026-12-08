@@ -15,6 +15,7 @@ import {
   type UnderwritingSubmission,
 } from "../../../packages/protocol/dist/index.js";
 import { runDeterministicAgent } from "./agent-core.js";
+import { tryRunPrincipalAgencyAgent } from "./principal-agent.js";
 
 interface RunState {
   agentRunId: string;
@@ -217,11 +218,18 @@ export class RealDeterministicAgent {
   private async processRun(run: RunState): Promise<void> {
     run.status = "running";
     try {
-      const submission = await runDeterministicAgent(
+      const principalAgencySubmission = await tryRunPrincipalAgencyAgent(
         run.request.toolGateway.url,
         run.request.toolGateway.bearerToken,
         run.request.caseId,
       );
+      const submission =
+        principalAgencySubmission ??
+        (await runDeterministicAgent(
+          run.request.toolGateway.url,
+          run.request.toolGateway.bearerToken,
+          run.request.caseId,
+        ));
       if (this.runs.get(run.agentRunId)?.status === "cancelled") return;
       run.submission = submission;
       run.status = "completed";

@@ -18,6 +18,7 @@
     { "path": "../scorer-evidence" },
     { "path": "../scorer-risk" },
     { "path": "../scorer-workflow" },
+    { "path": "../scorer-governance" },
     { "path": "../report" }
   ]
 }
