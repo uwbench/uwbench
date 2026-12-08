@@ -730,6 +730,9 @@ export function aggregateScores(
     deterministicPercentage: Math.round(deterministicPercentage * 100) / 100,
     passed: finalScore >= 60,
     summary,
+    ...(parsed.data.governance !== undefined
+      ? { governance: parsed.data.governance }
+      : {}),
   };
 
   // Validate output

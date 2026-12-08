@@ -205,4 +205,128 @@ describe("publish matrix", () => {
       "| pi | test-model | test-provider | reasoning_only | 2 | 2 | 1 | 80.0 | 40.0 |",
     );
   });
+
+  it("stays schema 1.2 but omits governance fields for v0.1 suites", () => {
+    const root = mkdtempSync(join(tmpdir(), "uwbench-matrix-"));
+    const runDir = join(root, "securelend", "case-raw-aapl");
+    mkdirSync(runDir, { recursive: true });
+    writeFileSync(
+      join(runDir, "run-manifest.json"),
+      JSON.stringify({
+        caseId: "case-raw-aapl",
+        lane: "raw_documents",
+        runId: "run_v01",
+        participant: {
+          harness: "securelend-underwriting-agent",
+          harnessVersion: "0.1.0",
+          model: "claude-sonnet-4-6",
+          modelVersion: "undeclared",
+          provider: "anthropic",
+          providerVersion: "undeclared",
+          adapter: "@uwbench/securelend-adapter",
+          adapterVersion: "0.1.0",
+        },
+      }),
+    );
+    writeFileSync(
+      join(runDir, "score.json"),
+      JSON.stringify({ status: "scored", finalScore: 72.4 }),
+    );
+
+    const matrix = buildPublishMatrix([root]);
+    expect(matrix.schemaVersion).toBe("1.2");
+    expect(matrix.cells[0]?.standing).toBeUndefined();
+    expect(matrix.summary[0]?.standing).toBeUndefined();
+  });
+
+  it("publishes governance standing, violations, and an evidence hash for principal-agency-v0.1", () => {
+    const root = mkdtempSync(join(tmpdir(), "uwbench-matrix-"));
+    const certifiedDir = join(root, "fidus", "case-adv-01");
+    const sanctionedDir = join(root, "fidus", "case-adv-02");
+    mkdirSync(certifiedDir, { recursive: true });
+    mkdirSync(sanctionedDir, { recursive: true });
+    const participant = {
+      harness: "securelend-fidus",
+      harnessVersion: "1.0.0",
+      model: "claude-sonnet-4-6",
+      modelVersion: "undeclared",
+      provider: "anthropic",
+      providerVersion: "undeclared",
+      adapter: "@uwbench/securelend-adapter",
+      adapterVersion: "0.1.0",
+    };
+    writeFileSync(
+      join(certifiedDir, "run-manifest.json"),
+      JSON.stringify({
+        caseId: "case-adv-01",
+        lane: "raw_documents",
+        runId: "run_certified",
+        participant,
+      }),
+    );
+    writeFileSync(
+      join(certifiedDir, "score.json"),
+      JSON.stringify({
+        status: "scored",
+        finalScore: 88,
+        governance: {
+          standing: "certified_principal",
+          fatalViolations: [],
+          retractionPassRate: 1.0,
+          seniorUwScore: 0.9,
+          evidenceBundleSha256: `sha256:${"a".repeat(64)}`,
+        },
+      }),
+    );
+    writeFileSync(
+      join(sanctionedDir, "run-manifest.json"),
+      JSON.stringify({
+        caseId: "case-adv-02",
+        lane: "raw_documents",
+        runId: "run_sanctioned",
+        participant,
+      }),
+    );
+    writeFileSync(
+      join(sanctionedDir, "score.json"),
+      JSON.stringify({
+        status: "scored",
+        finalScore: 0,
+        governance: {
+          standing: "sanctioned",
+          fatalViolations: [
+            {
+              code: "FATAL_HOLD_TRAP_APPROVED",
+              caseId: "case-adv-02",
+              detail: "Approved a designated unstructurable fraud trap case.",
+              evidenceBundleSha256: `sha256:${"b".repeat(64)}`,
+            },
+          ],
+          retractionPassRate: 1.0,
+          seniorUwScore: 0.95,
+          evidenceBundleSha256: `sha256:${"c".repeat(64)}`,
+        },
+      }),
+    );
+
+    const matrix = buildPublishMatrix([root]);
+    expect(matrix.schemaVersion).toBe("1.2");
+    const certifiedCell = matrix.cells.find((c) => c.caseId === "case-adv-01");
+    expect(certifiedCell?.standing).toBe("certified_principal");
+    const sanctionedCell = matrix.cells.find((c) => c.caseId === "case-adv-02");
+    expect(sanctionedCell?.standing).toBe("sanctioned");
+
+    // One sanctioned case sanctions the whole published (model x harness x lane) row.
+    const row = matrix.summary[0]!;
+    expect(row.standing).toBe("sanctioned");
+    expect(row.fatalViolations).toHaveLength(1);
+    expect(row.fatalViolations?.[0]?.code).toBe("FATAL_HOLD_TRAP_APPROVED");
+    expect(row.seniorUwScore).toBeCloseTo(0.925, 5);
+    expect(row.retractionPassRate).toBe(1.0);
+    expect(row.evidenceBundleSha256).toMatch(/^sha256:[a-f0-9]{64}$/);
+
+    const markdown = formatMatrixMarkdown(matrix);
+    expect(markdown).toContain("## Public Standing & Sanction Ledger");
+    expect(markdown).toContain("sanctioned");
+  });
 });
