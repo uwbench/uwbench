@@ -15,3 +15,17 @@ export {
   documentFixture,
   guardedFetch,
 } from "./__tests__/mock-mcp.js";
+export {
+  createFidusPlatformBridge,
+  parsePrincipalAgencyRecord,
+  runPrincipalAgencyFlow,
+  sanitizeTeaserBody,
+  tryLoadPrincipalAgencyCase,
+  type FidusGovernanceBridge,
+  type FidusGovernanceTrace,
+  type FidusPlatformBridgeConfig,
+  type LoadedPrincipalAgencyCase,
+  type PrincipalAgencyRecord,
+  type PrincipalAgencyRunResult,
+  type PrincipalToolTraceEntry,
+} from "./principal-agency.js";

@@ -84,13 +84,16 @@ export async function loadCasePackage(
   request: RunRequest,
   fetchImpl: typeof fetch = fetch,
   discoveryHint?: unknown,
+  existingClient?: ToolClient,
 ): Promise<CasePackage> {
-  const client = new ToolClient({
-    url: request.toolGateway.url,
-    bearerToken: request.toolGateway.bearerToken,
-    maxToolCalls: request.limits.maxToolCalls,
-    fetchImpl,
-  });
+  const client =
+    existingClient ??
+    new ToolClient({
+      url: request.toolGateway.url,
+      bearerToken: request.toolGateway.bearerToken,
+      maxToolCalls: request.limits.maxToolCalls,
+      fetchImpl,
+    });
 
   const documents: CaseDocument[] = [];
   await refreshDocuments(client, documents);
