@@ -557,6 +557,14 @@ describe("Zod and generated JSON Schema parity", () => {
           rationale: "Resized to maintain pro-forma DSCR >= 1.25x.",
         },
       ],
+      [
+        "portfolio.get_exposure",
+        {
+          naicsCode: "721110",
+          industry: "Hospitality",
+          borrowerGroupId: "grp_harborview_hotels",
+        },
+      ],
     ] as const;
 
     for (const [name, arguments_] of calls) {
@@ -759,6 +767,40 @@ describe("Zod and generated JSON Schema parity", () => {
           computedAnnualDebtServiceCents: 31_000_000,
           proFormaDscr: 1.58,
           recordedAt: "2026-01-31T12:00:00Z",
+        },
+      ],
+      [
+        "portfolio.get_exposure",
+        {
+          sourceId: "src_portfolio_exposure",
+          asOfDate: "2025-12-31",
+          totalPortfolioCommittedCents: 20_000_000_000,
+          industryExposure: {
+            industry: "Hospitality",
+            naicsCode: "721110",
+            currentCommittedCents: 2_800_000_000,
+            currentPctOfPortfolio: 14.0,
+            policyCapPct: 15.0,
+            remainingHeadroomCents: 200_000_000,
+          },
+          borrowerGroupExposure: {
+            borrowerGroupId: "grp_harborview_hotels",
+            relatedEntities: ["Harborview Suites LLC"],
+            currentCommittedCents: 0,
+            houseHoldLimitCents: 1_200_000_000,
+            legalLendingLimitCents: 1_500_000_000,
+            remainingHoldHeadroomCents: 1_200_000_000,
+          },
+          participationAppetite: {
+            available: true,
+            maxParticipationPct: 75,
+            minRetainedPct: 25,
+          },
+          ceclReserveBucket: {
+            bucket: "CRE_HOSPITALITY_PASS",
+            baseReserveBps: 115,
+            concentrationAddOnBps: 35,
+          },
         },
       ],
     ] as const;

@@ -987,6 +987,47 @@
         "arguments"
       ],
       "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "callId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "const": "portfolio.get_exposure"
+        },
+        "arguments": {
+          "type": "object",
+          "properties": {
+            "naicsCode": {
+              "type": "string",
+              "minLength": 1
+            },
+            "industry": {
+              "type": "string",
+              "minLength": 1
+            },
+            "borrowerGroupId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "callId",
+        "name",
+        "arguments"
+      ],
+      "additionalProperties": false
     }
   ],
   "$defs": {

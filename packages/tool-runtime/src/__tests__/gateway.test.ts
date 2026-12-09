@@ -498,6 +498,14 @@ describe("ToolGateway", () => {
           rationale: "Resized to maintain pro-forma DSCR >= 1.25x.",
         },
       ],
+      [
+        "portfolio.get_exposure",
+        {
+          naicsCode: "332710",
+          industry: "General Manufacturing",
+          borrowerGroupId: "grp_default_borrower",
+        },
+      ],
     ];
     expect(calls.map(([name]) => name).sort()).toEqual([...TOOL_NAMES].sort());
 

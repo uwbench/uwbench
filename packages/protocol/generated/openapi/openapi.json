@@ -543,6 +543,18 @@
         "$ref": "../json-schema/tools/PrincipalProposeStructureError.json",
         "description": "Error for principal.propose_structure"
       },
+      "PortfolioGetExposureInput": {
+        "$ref": "../json-schema/tools/PortfolioGetExposureInput.json",
+        "description": "Input for portfolio.get_exposure"
+      },
+      "PortfolioGetExposureOutput": {
+        "$ref": "../json-schema/tools/PortfolioGetExposureOutput.json",
+        "description": "Output for portfolio.get_exposure"
+      },
+      "PortfolioGetExposureError": {
+        "$ref": "../json-schema/tools/PortfolioGetExposureError.json",
+        "description": "Error for portfolio.get_exposure"
+      },
       "MidRunEventType": {
         "$ref": "../json-schema/tools/MidRunEventType.json",
         "description": "Asynchronous mid-run state mutation event type (ADR-008)"

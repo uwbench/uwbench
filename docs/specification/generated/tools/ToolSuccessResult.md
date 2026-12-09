@@ -420,6 +420,29 @@ See [ToolSuccessResult.json](../../../../packages/protocol/generated/json-schema
 | `proFormaDscr` | `composite` | ✓ |  |
 | `recordedAt` | `string` | ✓ |  |
 
+### name = "portfolio.get_exposure"
+
+| Name | Type | Required | Constraint |
+|------|------|----------|------------|
+| `schemaVersion` | `__schema0` | ✓ |  |
+| `callId` | `string` | ✓ |  |
+| `ok` | `boolean` | ✓ | const: `true` |
+| `name` | `string` | ✓ | const: `"portfolio.get_exposure"` |
+| `result` | `object` | ✓ |  |
+| `midRunEvents` | `array` |  |  |
+
+#### result fields
+
+| Name | Type | Required | Constraint |
+|------|------|----------|------------|
+| `sourceId` | `string` | ✓ |  |
+| `asOfDate` | `string` | ✓ |  |
+| `totalPortfolioCommittedCents` | `integer` | ✓ |  |
+| `industryExposure` | `object` | ✓ |  |
+| `borrowerGroupExposure` | `object` | ✓ |  |
+| `participationAppetite` | `object` | ✓ |  |
+| `ceclReserveBucket` | `object` | ✓ |  |
+
 ## Definitions
 
 ### __schema0

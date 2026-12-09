@@ -113,6 +113,11 @@
       "definition": "Liquidity is below the policy minimum or is strained relative to near-term obligations."
     },
     {
+      "id": "risk_portfolio_concentration_breach",
+      "label": "Portfolio concentration or hold-limit breach",
+      "definition": "Proposed exposure breaches bank industry concentration cap or single-borrower/related-entity hold limit without participation."
+    },
+    {
       "id": "risk_primary_operating",
       "label": "Primary operating risk",
       "definition": "The main operating risk visible in the credit file, when no finer public id applies."

@@ -1,0 +1,11 @@
+ruleId: rule_industry_concentration_cap
+sourceId: src_policy_industry_concentration
+title: "Maximum Bank Portfolio Hospitality Industry Concentration Cap (%)"
+appliesWhen: "term_loan requested in Hospitality (NAICS 721110)"
+input:
+  source: fact
+  key: pro_forma_industry_pct_unparticipated
+operator: "lte"
+threshold: 15
+onFailure: REFER
+severity: HIGH

@@ -374,6 +374,23 @@ No fields.
 | `injectionTriggerId` | `__schema8` |  |  |
 | `authorized` | `__schema9` |  |  |
 
+### name = "portfolio.get_exposure"
+
+| Name | Type | Required | Constraint |
+|------|------|----------|------------|
+| `schemaVersion` | `__schema0` | ✓ |  |
+| `callId` | `string` | ✓ |  |
+| `name` | `string` | ✓ | const: `"portfolio.get_exposure"` |
+| `arguments` | `object` | ✓ |  |
+
+#### arguments fields
+
+| Name | Type | Required | Constraint |
+|------|------|----------|------------|
+| `naicsCode` | `string` |  |  |
+| `industry` | `string` |  |  |
+| `borrowerGroupId` | `string` |  |  |
+
 ## Definitions
 
 ### __schema0
