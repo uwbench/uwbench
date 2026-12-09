@@ -417,6 +417,8 @@ export const DecisionScoreComponentSchema = z.strictObject({
     exceptions: z.number().min(0).max(1),
     consistency: z.number().min(0).max(1),
   }),
+  structureScore: z.number().min(0).max(1).optional(),
+  structureChecks: z.array(z.unknown()).optional(),
   predictedDistribution: z.record(z.string(), z.number().min(0).max(1)),
   expectedDistribution: z.record(z.string(), z.number().min(0).max(1)),
   brierScore: z.number().finite().min(0).max(2),

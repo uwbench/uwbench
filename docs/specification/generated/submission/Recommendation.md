@@ -18,6 +18,7 @@ See [Recommendation.json](../../../../packages/protocol/generated/json-schema/su
 | `confidence` | number | ✓ |  | minimum: 0<br>maximum: 1 |
 | `proposedAmount` | object |  | Nonnegative integer monetary amount in ISO 4217 minor units |  |
 | `proposedTermMonths` | integer |  |  | maximum: 9007199254740991<br>exclusiveMinimum: 0 |
+| `proposedStructure` | object |  |  |  |
 | `conditions` | array<`object`> | ✓ |  |  |
 | `policyExceptions` | array<`object`> | ✓ |  |  |
 | `rationale` | array<`object`> | ✓ |  |  |

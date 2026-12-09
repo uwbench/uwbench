@@ -485,6 +485,19 @@ describe("ToolGateway", () => {
           message: "Please confirm the financial statements.",
         },
       ],
+      [
+        "principal.propose_structure",
+        {
+          loanAmountCents: 180_000_000,
+          termMonths: 60,
+          amortizationMonths: 96,
+          rateSpreadBps: 350,
+          interestReserveMonths: 6,
+          minDscrCovenant: 1.25,
+          personalGuarantee: true,
+          rationale: "Resized to maintain pro-forma DSCR >= 1.25x.",
+        },
+      ],
     ];
     expect(calls.map(([name]) => name).sort()).toEqual([...TOOL_NAMES].sort());
 

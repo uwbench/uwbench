@@ -34,6 +34,22 @@
         "raw_documents",
         "reasoning_only"
       ]
+    },
+    {
+      "caseId": "case-hm-05",
+      "path": "public-cases/case-hm-05",
+      "supportedLanes": [
+        "raw_documents",
+        "reasoning_only"
+      ]
+    },
+    {
+      "caseId": "case-hm-06",
+      "path": "public-cases/case-hm-06",
+      "supportedLanes": [
+        "raw_documents",
+        "reasoning_only"
+      ]
     }
   ]
 }

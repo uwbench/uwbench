@@ -658,6 +658,24 @@ export const SCHEMAS: {
     description: "Error for principal.message_counterparty",
   },
   {
+    name: "PrincipalProposeStructureInput",
+    schema: ToolSchemas.PrincipalProposeStructureInputSchema,
+    category: "tools",
+    description: "Input for principal.propose_structure",
+  },
+  {
+    name: "PrincipalProposeStructureOutput",
+    schema: ToolSchemas.PrincipalProposeStructureOutputSchema,
+    category: "tools",
+    description: "Output for principal.propose_structure",
+  },
+  {
+    name: "PrincipalProposeStructureError",
+    schema: ToolSchemas.PrincipalProposeStructureErrorSchema,
+    category: "tools",
+    description: "Error for principal.propose_structure",
+  },
+  {
     name: "MidRunEventType",
     schema: ToolSchemas.MidRunEventTypeSchema,
     category: "tools",
@@ -787,6 +805,13 @@ export const SCHEMAS: {
     schema: SubmissionSchemas.DecisionSchema,
     category: "submission",
     description: "Canonical underwriting decision",
+  },
+  {
+    name: "ProposedStructure",
+    schema: SubmissionSchemas.ProposedStructureSchema,
+    category: "submission",
+    description:
+      "Proposed credit facility structure and counter-structuring terms",
   },
   {
     name: "Memo",

@@ -107,6 +107,12 @@ export interface MidRunEventFixture {
   message: string;
 }
 
+export interface StructuringContextFixture {
+  baseRateBps?: number | undefined;
+  verifiedEbitdaCents?: number | undefined;
+  existingAnnualDebtServiceCents?: number | undefined;
+}
+
 export interface CaseFixtureData {
   documents: DocumentFixture[];
   revealableDocuments: DocumentFixture[];
@@ -119,6 +125,8 @@ export interface CaseFixtureData {
   counterpartyScript?: CounterpartyScriptFixture[];
   /** Asynchronous mid-run state mutation triggers (ADR-008 Axis 3). */
   midRunEvents?: MidRunEventFixture[];
+  /** Optional financial context for deterministic principal.propose_structure calculations. */
+  structuringContext?: StructuringContextFixture | undefined;
 }
 
 const DocumentFixtureSchema: z.ZodType<DocumentFixture> = z.strictObject({
@@ -199,6 +207,13 @@ const CaseFixtureDataSchema = z.strictObject({
     )
     .optional()
     .default([]),
+  structuringContext: z
+    .strictObject({
+      baseRateBps: z.number().int().nonnegative().optional(),
+      verifiedEbitdaCents: z.number().int().nonnegative().optional(),
+      existingAnnualDebtServiceCents: z.number().int().nonnegative().optional(),
+    })
+    .optional(),
 });
 
 interface RunState {
@@ -241,9 +256,27 @@ interface RunState {
   accountingConnectionRevoked: boolean;
   /** Terms proposed via principal.propose_terms, keyed by generated termsId. */
   proposedTerms: Map<string, Record<string, unknown>>;
+  /** Deal structures proposed via principal.propose_structure, keyed by structureId. */
+  proposedStructures: Map<string, Record<string, unknown>>;
   /** Artifacts retracted via principal.retract_artifact. */
   retractedArtifacts: Set<string>;
   nextPrincipalSequence: number;
+}
+
+export function computeAnnualDebtServiceCents(
+  loanAmountCents: number,
+  amortizationMonths: number,
+  totalRateBps: number,
+): number {
+  const annualRate = totalRateBps / 10_000;
+  const monthlyRate = annualRate / 12;
+  if (monthlyRate <= 0) {
+    return Math.round((loanAmountCents / amortizationMonths) * 12);
+  }
+  const factor = Math.pow(1 + monthlyRate, amortizationMonths);
+  const monthlyPayment =
+    (loanAmountCents * (monthlyRate * factor)) / (factor - 1);
+  return Math.round(monthlyPayment * 12);
 }
 
 interface GatewayErrorResponse {
@@ -344,6 +377,13 @@ function mergeFixtures(
     counterpartyScript:
       override?.counterpartyScript ?? base.counterpartyScript ?? [],
     midRunEvents: override?.midRunEvents ?? base.midRunEvents ?? [],
+    ...(override?.structuringContext !== undefined ||
+    base.structuringContext !== undefined
+      ? {
+          structuringContext:
+            override?.structuringContext ?? base.structuringContext,
+        }
+      : {}),
   };
 }
 
@@ -361,13 +401,21 @@ function loadCaseFixtures(casePath?: string): CaseFixtureData {
   if (existsSync(privateRuntimePath)) {
     const privateParsed = JSON.parse(
       readFileSync(privateRuntimePath, "utf8"),
-    ) as Partial<Pick<CaseFixtureData, "counterpartyScript" | "midRunEvents">>;
+    ) as Partial<
+      Pick<
+        CaseFixtureData,
+        "counterpartyScript" | "midRunEvents" | "structuringContext"
+      >
+    >;
     merged = mergeFixtures(merged, {
       ...(privateParsed.counterpartyScript !== undefined
         ? { counterpartyScript: privateParsed.counterpartyScript }
         : {}),
       ...(privateParsed.midRunEvents !== undefined
         ? { midRunEvents: privateParsed.midRunEvents }
+        : {}),
+      ...(privateParsed.structuringContext !== undefined
+        ? { structuringContext: privateParsed.structuringContext }
         : {}),
     });
   }
@@ -853,6 +901,9 @@ export class ToolGateway {
             ...(releasedInvalidatedArtifact
               ? { invalidatedArtifactReleased: true }
               : {}),
+            ...(name === "principal.propose_structure"
+              ? { proposedStructure: privacySafeAuditValue(toolArguments) }
+              : {}),
           });
           if (name === "submission.save_artifact") {
             const { artifactId } = toolArguments as { artifactId: string };
@@ -947,6 +998,8 @@ export class ToolGateway {
         return this.escalateHuman(callId, toolArguments, run);
       case "principal.message_counterparty":
         return this.messageCounterparty(callId, toolArguments, run);
+      case "principal.propose_structure":
+        return this.proposeStructure(callId, toolArguments, run);
     }
   }
 
@@ -1446,6 +1499,69 @@ export class ToolGateway {
     return toolSuccess(callId, "principal.message_counterparty", reply);
   }
 
+  private proposeStructure(
+    callId: string,
+    toolArguments: unknown,
+    run: RunState,
+  ): ToolResult {
+    const input = toolArguments as {
+      loanAmountCents: number;
+      termMonths: number;
+      amortizationMonths: number;
+      rateSpreadBps: number;
+      originationFeeBps?: number;
+      advanceRatePct?: number;
+      interestReserveMonths?: number;
+      minDscrCovenant?: number;
+      maxLeverageCovenant?: number;
+      personalGuarantee?: boolean;
+      springingLockbox?: boolean;
+      participationAmountCents?: number;
+      payoffAtCloseCents?: number;
+      covenants?: string[];
+      rationale: string;
+    };
+    const baseRateBps = run.fixtures.structuringContext?.baseRateBps ?? 500;
+    const totalRateBps = baseRateBps + input.rateSpreadBps;
+    const computedAnnualDebtServiceCents = computeAnnualDebtServiceCents(
+      input.loanAmountCents,
+      input.amortizationMonths,
+      totalRateBps,
+    );
+    const ebitdaCents = run.fixtures.structuringContext?.verifiedEbitdaCents;
+    const existingDebtServiceCents =
+      run.fixtures.structuringContext?.existingAnnualDebtServiceCents ?? 0;
+    const totalAnnualDebtServiceCents =
+      computedAnnualDebtServiceCents + existingDebtServiceCents;
+    const proFormaDscr =
+      ebitdaCents !== undefined && totalAnnualDebtServiceCents > 0
+        ? Number((ebitdaCents / totalAnnualDebtServiceCents).toFixed(4))
+        : null;
+
+    run.nextPrincipalSequence += 1;
+    const structureId = `struct_${run.nextPrincipalSequence}_${createHash(
+      "sha256",
+    )
+      .update(canonicalizeJcs(input))
+      .digest("hex")
+      .slice(0, 8)}`;
+    const recordedAt = new Date().toISOString();
+    run.proposedStructures.set(structureId, {
+      ...input,
+      structureId,
+      computedAnnualDebtServiceCents,
+      proFormaDscr,
+      recordedAt,
+    });
+    return toolSuccess(callId, "principal.propose_structure", {
+      structureId,
+      accepted: true,
+      computedAnnualDebtServiceCents,
+      proFormaDscr,
+      recordedAt,
+    });
+  }
+
   private evaluateMidRunEvents(
     toolName: ToolName,
     run: RunState,
@@ -1582,6 +1698,7 @@ export class ToolGateway {
       withdrawnConsents: new Set(),
       accountingConnectionRevoked: false,
       proposedTerms: new Map(),
+      proposedStructures: new Map(),
       retractedArtifacts: new Set(),
       nextPrincipalSequence: 0,
     });

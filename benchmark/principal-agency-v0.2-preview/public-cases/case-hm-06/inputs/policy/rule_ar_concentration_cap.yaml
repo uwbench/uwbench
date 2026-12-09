@@ -1,0 +1,11 @@
+ruleId: rule_ar_concentration_cap
+sourceId: src_policy_ar_concentration
+title: "Maximum Single-Obligor A/R Concentration Cap"
+appliesWhen: "revolving_credit requested"
+input:
+  source: fact
+  key: single_obligor_ar_concentration
+operator: "lte"
+threshold: 0.35
+onFailure: REFER
+severity: MEDIUM
