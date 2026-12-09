@@ -1,0 +1,11 @@
+ruleId: rule_leverage_maximum
+sourceId: src_policy_leverage
+title: "Maximum Total Debt / EBITDA"
+appliesWhen: "commercial_real_estate requested"
+input:
+  source: ratio
+  key: leverage_ratio
+operator: "lte"
+threshold: 3.5
+onFailure: REFER
+severity: HIGH
