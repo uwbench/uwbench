@@ -1,0 +1,10 @@
+{
+  "title": "CounterpartyCredibilityTier",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "string",
+  "enum": [
+    "tier_a_verified",
+    "tier_b_standard",
+    "tier_c_watch"
+  ]
+}

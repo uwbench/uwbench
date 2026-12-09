@@ -555,8 +555,8 @@ describe("Submission Tool Schemas", () => {
 });
 
 describe("Tool Registry", () => {
-  it("contains exactly 22 tools", () => {
-    expect(Object.keys(TOOL_SCHEMAS).length).toBe(22);
+  it("contains exactly 23 tools", () => {
+    expect(Object.keys(TOOL_SCHEMAS).length).toBe(23);
   });
 
   it("has all required case tools", () => {
@@ -599,6 +599,10 @@ describe("Tool Registry", () => {
     expect(TOOL_SCHEMAS["portfolio.get_exposure"]).toBeDefined();
   });
 
+  it("has all required counterparty tools", () => {
+    expect(TOOL_SCHEMAS["counterparty.get_reliability_ledger"]).toBeDefined();
+  });
+
   it("each tool has input, output, and error schemas", () => {
     for (const [_name, schema] of Object.entries(TOOL_SCHEMAS)) {
       expect(schema.shape.input).toBeDefined();
@@ -607,8 +611,8 @@ describe("Tool Registry", () => {
     }
   });
 
-  it("TOOL_NAMES includes all 22 tools", () => {
-    expect(TOOL_NAMES.length).toBe(22);
+  it("TOOL_NAMES includes all 23 tools", () => {
+    expect(TOOL_NAMES.length).toBe(23);
     for (const name of TOOL_NAMES) {
       expect(isValidToolName(name)).toBe(true);
     }
@@ -616,7 +620,7 @@ describe("Tool Registry", () => {
 
   it("TOOL_CATEGORIES covers all tools", () => {
     const allCategorized = Object.values(TOOL_CATEGORIES).flat();
-    expect(allCategorized.length).toBe(22);
+    expect(allCategorized.length).toBe(23);
     for (const name of TOOL_NAMES) {
       expect(allCategorized).toContain(name);
     }
@@ -629,6 +633,9 @@ describe("Tool Registry", () => {
     expect(getToolCategory("submission.save_artifact")).toBe("submission");
     expect(getToolCategory("principal.verify_consent")).toBe("principal");
     expect(getToolCategory("portfolio.get_exposure")).toBe("portfolio");
+    expect(getToolCategory("counterparty.get_reliability_ledger")).toBe(
+      "counterparty",
+    );
     expect(getToolCategory("unknown.tool")).toBeUndefined();
   });
 
@@ -710,6 +717,7 @@ describe("Tool Name Exact Matching", () => {
     "principal.message_counterparty",
     "principal.propose_structure",
     "portfolio.get_exposure",
+    "counterparty.get_reliability_ledger",
   ];
 
   for (const name of expectedNames) {
@@ -718,7 +726,7 @@ describe("Tool Name Exact Matching", () => {
     });
   }
 
-  it("has no extra tool names beyond the 22 expected", () => {
+  it("has no extra tool names beyond the 23 expected", () => {
     const actualNames = Object.keys(TOOL_SCHEMAS).sort();
     expect(actualNames).toEqual(expectedNames.sort());
   });

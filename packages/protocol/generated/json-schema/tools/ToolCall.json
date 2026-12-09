@@ -1028,6 +1028,48 @@
         "arguments"
       ],
       "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "callId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "const": "counterparty.get_reliability_ledger"
+        },
+        "arguments": {
+          "type": "object",
+          "properties": {
+            "entityName": {
+              "type": "string",
+              "minLength": 1
+            },
+            "role": {
+              "type": "string",
+              "enum": [
+                "broker",
+                "cpa",
+                "appraiser",
+                "borrower_sponsor"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "callId",
+        "name",
+        "arguments"
+      ],
+      "additionalProperties": false
     }
   ],
   "$defs": {

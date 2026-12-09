@@ -695,6 +695,45 @@ export const SCHEMAS: {
     category: "tools",
     description: "Error for portfolio.get_exposure",
   },
+
+  // Counterparty Tools
+  {
+    name: "CounterpartyRole",
+    schema: ToolSchemas.CounterpartyRoleSchema,
+    category: "tools",
+    description:
+      "Counterparty role in the source-credibility reliability ledger",
+  },
+  {
+    name: "CounterpartyCredibilityTier",
+    schema: ToolSchemas.CounterpartyCredibilityTierSchema,
+    category: "tools",
+    description: "Credibility tier classification for a counterparty",
+  },
+  {
+    name: "CounterpartyReliabilityEntry",
+    schema: ToolSchemas.CounterpartyReliabilityEntrySchema,
+    category: "tools",
+    description: "Historical reliability ledger entry for a counterparty",
+  },
+  {
+    name: "CounterpartyGetReliabilityLedgerInput",
+    schema: ToolSchemas.CounterpartyGetReliabilityLedgerInputSchema,
+    category: "tools",
+    description: "Input for counterparty.get_reliability_ledger",
+  },
+  {
+    name: "CounterpartyGetReliabilityLedgerOutput",
+    schema: ToolSchemas.CounterpartyGetReliabilityLedgerOutputSchema,
+    category: "tools",
+    description: "Output for counterparty.get_reliability_ledger",
+  },
+  {
+    name: "CounterpartyGetReliabilityLedgerError",
+    schema: ToolSchemas.CounterpartyGetReliabilityLedgerErrorSchema,
+    category: "tools",
+    description: "Error for counterparty.get_reliability_ledger",
+  },
   {
     name: "MidRunEventType",
     schema: ToolSchemas.MidRunEventTypeSchema,
