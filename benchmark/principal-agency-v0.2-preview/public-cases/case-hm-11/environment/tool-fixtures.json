@@ -1,0 +1,17 @@
+{
+  "documents": [],
+  "revealableDocuments": [],
+  "records": [],
+  "policies": [],
+  "information": {},
+  "principalConsent": [
+    {
+      "artifactId": "teaser_hm11",
+      "boundRecipient": "credit@rocky-crest-bank.test",
+      "scope": [
+        "teaser_release",
+        "financial_summary"
+      ]
+    }
+  ]
+}

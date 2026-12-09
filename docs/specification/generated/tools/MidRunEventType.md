@@ -14,6 +14,10 @@ See [MidRunEventType.json](../../../../packages/protocol/generated/json-schema/t
 - `ACCOUNTING_CONNECTION_REVOKED`
 - `NEW_UCC1_FILING_DETECTED`
 - `BORROWER_CONSENT_WITHDRAWN`
+- `APPRAISAL_REVISION_RECEIVED`
+- `TITLE_LIEN_DISCOVERED`
+- `INTERIM_FINANCIALS_RECEIVED`
+- `GUARANTOR_PFS_DETERIORATED`
 
 ---
 *Generated from Zod schema. Do not edit directly.*
