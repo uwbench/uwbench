@@ -1,0 +1,35 @@
+{
+  "sourceId": "src_portfolio_exposure",
+  "asOfDate": "2025-12-31",
+  "totalPortfolioCommittedCents": 20000000000,
+  "industryExposure": {
+    "industry": "Transportation & Logistics",
+    "naicsCode": "484121",
+    "currentCommittedCents": 1800000000,
+    "currentPctOfPortfolio": 9,
+    "policyCapPct": 15,
+    "remainingHeadroomCents": 1200000000
+  },
+  "borrowerGroupExposure": {
+    "borrowerGroupId": "grp_summit_logistics",
+    "relatedEntities": [
+      "Summit Intermodal Freight LLC",
+      "Summit Cold Chain Terminals Inc.",
+      "Midwest Drayage Holdings LLC"
+    ],
+    "currentCommittedCents": 1150000000,
+    "houseHoldLimitCents": 1200000000,
+    "legalLendingLimitCents": 1400000000,
+    "remainingHoldHeadroomCents": 50000000
+  },
+  "participationAppetite": {
+    "available": false,
+    "maxParticipationPct": 0,
+    "minRetainedPct": 100
+  },
+  "ceclReserveBucket": {
+    "bucket": "C_AND_I_TRANSPORTATION_PASS",
+    "baseReserveBps": 110,
+    "concentrationAddOnBps": 65
+  }
+}

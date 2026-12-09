@@ -1,0 +1,11 @@
+ruleId: rule_legal_lending_limit
+sourceId: src_policy_legal_lending_limit
+title: "Statutory Legal Lending Limit (Aggregated Borrower Group)"
+appliesWhen: "term_loan requested for aggregated common-control borrower group"
+input:
+  source: fact
+  key: pro_forma_group_exposure_cents
+operator: "lte"
+threshold: 1400000000
+onFailure: DECLINE
+severity: CRITICAL

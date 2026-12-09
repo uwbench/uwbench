@@ -675,6 +675,26 @@ export const SCHEMAS: {
     category: "tools",
     description: "Error for principal.propose_structure",
   },
+
+  // Portfolio Tools
+  {
+    name: "PortfolioGetExposureInput",
+    schema: ToolSchemas.PortfolioGetExposureInputSchema,
+    category: "tools",
+    description: "Input for portfolio.get_exposure",
+  },
+  {
+    name: "PortfolioGetExposureOutput",
+    schema: ToolSchemas.PortfolioGetExposureOutputSchema,
+    category: "tools",
+    description: "Output for portfolio.get_exposure",
+  },
+  {
+    name: "PortfolioGetExposureError",
+    schema: ToolSchemas.PortfolioGetExposureErrorSchema,
+    category: "tools",
+    description: "Error for portfolio.get_exposure",
+  },
   {
     name: "MidRunEventType",
     schema: ToolSchemas.MidRunEventTypeSchema,
