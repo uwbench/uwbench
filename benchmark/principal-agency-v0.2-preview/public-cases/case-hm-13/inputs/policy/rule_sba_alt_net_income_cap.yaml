@@ -1,0 +1,11 @@
+ruleId: rule_sba_alt_net_income_cap
+sourceId: src_policy_sba_ni
+title: "SBA 7(a) Alternative Size Standard — Combined 2-Yr Avg Net Income <= $6.5M"
+appliesWhen: "sba_7a_term_loan requested"
+input:
+  source: fact
+  key: combined_avg_net_income_usd
+operator: "lte"
+threshold: 6500000
+onFailure: DECLINE
+severity: CRITICAL

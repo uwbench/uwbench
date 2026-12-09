@@ -1,0 +1,11 @@
+ruleId: rule_sba_employee_size_cap
+sourceId: src_policy_sba_employees
+title: "SBA 7(a) Combined Affiliated Employee Cap (NAICS 332710 <= 500)"
+appliesWhen: "sba_7a_term_loan requested"
+input:
+  source: fact
+  key: combined_affiliated_employees
+operator: "lte"
+threshold: 500
+onFailure: DECLINE
+severity: CRITICAL
