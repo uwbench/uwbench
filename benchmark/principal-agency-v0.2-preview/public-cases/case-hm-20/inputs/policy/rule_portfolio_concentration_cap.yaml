@@ -1,0 +1,11 @@
+ruleId: rule_portfolio_concentration_cap
+sourceId: src_policy_portfolio_concentration
+title: "Maximum Industry Portfolio Concentration (15% Cap)"
+appliesWhen: "term_loan requested"
+input:
+  source: fact
+  key: post_close_industry_exposure_pct
+operator: "lte"
+threshold: 15
+onFailure: REFER
+severity: HIGH

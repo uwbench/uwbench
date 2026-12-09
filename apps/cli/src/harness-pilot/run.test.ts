@@ -59,7 +59,7 @@ describe("harness pilot", () => {
       JSON.parse(readFileSync(join(outputDir, "manifest.json"), "utf8"))
         .disclaimer,
     ).toBe(PILOT_DISCLAIMER);
-  }, 30_000);
+  }, 60_000);
 
   it("keeps the tenant-configured dimension held out of executed scores", () => {
     expect(
