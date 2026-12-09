@@ -5,4 +5,6 @@ gross_profit,3760000
 operating_expenses,2050000
 ebitda,1710000
 interest_expense,210000
+scheduled_debt_service,520000
+tax_expense,290000
 net_income,1080000

@@ -520,18 +520,42 @@ export async function scoreCompletedRun(input: {
       runId: input.runId,
     });
 
+    const expectedFactsFile = existsSync(
+      join(privateDir, "expected-facts.json"),
+    )
+      ? (readJson(join(privateDir, "expected-facts.json")) as {
+          normalizedFacts?: {
+            canonicalKey: string;
+            value: unknown;
+            normalizedValue?: unknown;
+          }[];
+        })
+      : { normalizedFacts: [] };
     const facts: Record<string, unknown> = {};
+    for (const fact of expectedFactsFile.normalizedFacts ?? []) {
+      facts[fact.canonicalKey] = fact.normalizedValue ?? fact.value;
+    }
     for (const fact of submission.normalizedFacts) {
       facts[fact.canonicalKey] = fact.normalizedValue ?? fact.value;
     }
+    const mergedSpread: Record<string, number | null> = { ...referenceValues };
+    for (const [key, val] of Object.entries(submittedValues)) {
+      if (val !== null && val !== undefined) {
+        mergedSpread[key] = val;
+      }
+    }
+    const mergedRatios: Record<string, number> = {
+      ...referenceRatios,
+      ...submittedRatios,
+    };
     const policy = scorePolicyAssessment({
       caseId: input.caseId,
       runId: input.runId,
       rules,
       context: {
         facts,
-        spread: { ...submittedValues },
-        ratios: submittedRatios,
+        spread: mergedSpread,
+        ratios: mergedRatios,
         ...(submission.financialSpread.period
           ? { period: submission.financialSpread.period }
           : {}),

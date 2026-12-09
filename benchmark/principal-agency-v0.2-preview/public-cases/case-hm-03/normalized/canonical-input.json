@@ -27,7 +27,13 @@
       "recordId": "record_financials_pnl_fy2025",
       "sourceId": "src_financials_pnl_fy2025",
       "title": "FY2025 Accrual P&L",
-      "rowCount": 7
+      "rowCount": 9
+    },
+    {
+      "recordId": "record_balance_sheet_fy2025",
+      "sourceId": "src_balance_sheet_fy2025",
+      "title": "FY2025 Balance Sheet",
+      "rowCount": 10
     }
   ]
 }

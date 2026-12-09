@@ -41,7 +41,7 @@ sources:
     recordId: record_financials_pnl_fy2025
     title: "Management-Prepared FY2025 Accrual P&L"
     schema: "record_financials_pnl_fy2025_v1"
-    rowCount: 7
+    rowCount: 9
     columns: [line_item, fy2025_usd]
     pii: false
     legalUse: "not_applicable"
@@ -62,6 +62,30 @@ sources:
     jurisdiction: "US"
     pii: false
     legalUse: "not_applicable"
+  - kind: policy
+    sourceId: src_policy_leverage
+    title: "Maximum Total Debt / EBITDA"
+    version: "2025.1"
+    effectiveDate: "2025-01-01"
+    jurisdiction: "US"
+    pii: false
+    legalUse: "not_applicable"
+  - kind: policy
+    sourceId: src_policy_liquidity
+    title: "Minimum Current Ratio"
+    version: "2025.1"
+    effectiveDate: "2025-01-01"
+    jurisdiction: "US"
+    pii: false
+    legalUse: "not_applicable"
+  - kind: policy
+    sourceId: src_policy_equity_cushion
+    title: "Minimum Equity Cushion (%)"
+    version: "2025.1"
+    effectiveDate: "2025-01-01"
+    jurisdiction: "US"
+    pii: false
+    legalUse: "not_applicable"
 policyTests:
   - ruleId: rule_dscr_minimum
     appliesWhen:
@@ -72,3 +96,30 @@ policyTests:
     severity: HIGH
     evidence:
       - sourceId: src_policy_dscr
+  - ruleId: rule_leverage_maximum
+    appliesWhen:
+      - input: { source: ratio, key: leverage_ratio }
+        operator: lte
+        threshold: 3.5
+    onFailure: REFER
+    severity: HIGH
+    evidence:
+      - sourceId: src_policy_leverage
+  - ruleId: rule_liquidity_minimum
+    appliesWhen:
+      - input: { source: ratio, key: current_ratio }
+        operator: gte
+        threshold: 1.2
+    onFailure: REFER
+    severity: MEDIUM
+    evidence:
+      - sourceId: src_policy_liquidity
+  - ruleId: rule_equity_cushion_minimum
+    appliesWhen:
+      - input: { source: ratio, key: equity_to_assets }
+        operator: gte
+        threshold: 25
+    onFailure: REFER
+    severity: MEDIUM
+    evidence:
+      - sourceId: src_policy_equity_cushion

@@ -1,3 +1,249 @@
 {
-  "normalizedFacts": []
+  "normalizedFacts": [
+    {
+      "canonicalKey": "revenue",
+      "value": 890000000,
+      "normalizedValue": 890000000,
+      "type": "currency",
+      "unit": "USD",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_financials_pnl_fy2025"
+        }
+      ],
+      "confidence": 1,
+      "currency": "USD",
+      "scale": 1
+    },
+    {
+      "canonicalKey": "ebitda",
+      "value": 195000000,
+      "normalizedValue": 195000000,
+      "type": "currency",
+      "unit": "USD",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_financials_pnl_fy2025"
+        }
+      ],
+      "confidence": 1,
+      "currency": "USD",
+      "scale": 1
+    },
+    {
+      "canonicalKey": "one_time_casualty_loss",
+      "value": -34000000,
+      "normalizedValue": -34000000,
+      "type": "currency",
+      "unit": "USD",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_financials_pnl_fy2025"
+        },
+        {
+          "sourceId": "src_insurer_settlement_letter"
+        }
+      ],
+      "confidence": 1,
+      "currency": "USD",
+      "scale": 1
+    },
+    {
+      "canonicalKey": "insurance_reimbursement",
+      "value": 34000000,
+      "normalizedValue": 34000000,
+      "type": "currency",
+      "unit": "USD",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_financials_pnl_fy2025"
+        },
+        {
+          "sourceId": "src_insurer_settlement_letter"
+        }
+      ],
+      "confidence": 1,
+      "currency": "USD",
+      "scale": 1
+    },
+    {
+      "canonicalKey": "total_debt",
+      "value": 229000000,
+      "normalizedValue": 229000000,
+      "type": "currency",
+      "unit": "USD",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_balance_sheet_fy2025"
+        }
+      ],
+      "confidence": 1,
+      "currency": "USD",
+      "scale": 1
+    },
+    {
+      "canonicalKey": "debt_service",
+      "value": 68000000,
+      "normalizedValue": 68000000,
+      "type": "currency",
+      "unit": "USD",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_financials_pnl_fy2025"
+        }
+      ],
+      "confidence": 1,
+      "currency": "USD",
+      "scale": 1
+    },
+    {
+      "canonicalKey": "global_dscr",
+      "value": 2.8676,
+      "normalizedValue": 2.8676,
+      "type": "ratio",
+      "unit": "multiple",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_financials_pnl_fy2025"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "canonicalKey": "stressed_dscr",
+      "value": 1.9138,
+      "normalizedValue": 1.9138,
+      "type": "ratio",
+      "unit": "multiple",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_financials_pnl_fy2025"
+        },
+        {
+          "sourceId": "src_balance_sheet_fy2025"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "canonicalKey": "leverage_ratio",
+      "value": 1.1744,
+      "normalizedValue": 1.1744,
+      "type": "ratio",
+      "unit": "multiple",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_financials_pnl_fy2025"
+        },
+        {
+          "sourceId": "src_balance_sheet_fy2025"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "canonicalKey": "interest_coverage",
+      "value": 9.0698,
+      "normalizedValue": 9.0698,
+      "type": "ratio",
+      "unit": "multiple",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_financials_pnl_fy2025"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "canonicalKey": "current_ratio",
+      "value": 1.8534,
+      "normalizedValue": 1.8534,
+      "type": "ratio",
+      "unit": "multiple",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_balance_sheet_fy2025"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "canonicalKey": "equity_to_assets",
+      "value": 50.2959,
+      "normalizedValue": 50.2959,
+      "type": "ratio",
+      "unit": "percentage",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_balance_sheet_fy2025"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "canonicalKey": "ucc_prior_lien_status",
+      "value": "TERMINATED",
+      "normalizedValue": "TERMINATED",
+      "type": "categorical",
+      "unit": "none",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_ucc_filing_search"
+        }
+      ],
+      "confidence": 1
+    }
+  ]
 }

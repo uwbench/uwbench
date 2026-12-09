@@ -1,3 +1,188 @@
 {
-  "normalizedFacts": []
+  "normalizedFacts": [
+    {
+      "canonicalKey": "revenue",
+      "value": 620000000,
+      "normalizedValue": 620000000,
+      "type": "currency",
+      "unit": "USD",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_financials_pnl_fy2025"
+        }
+      ],
+      "confidence": 1,
+      "currency": "USD",
+      "scale": 1
+    },
+    {
+      "canonicalKey": "ebitda",
+      "value": 118000000,
+      "normalizedValue": 118000000,
+      "type": "currency",
+      "unit": "USD",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_financials_pnl_fy2025"
+        }
+      ],
+      "confidence": 1,
+      "currency": "USD",
+      "scale": 1
+    },
+    {
+      "canonicalKey": "total_debt",
+      "value": 165000000,
+      "normalizedValue": 165000000,
+      "type": "currency",
+      "unit": "USD",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_balance_sheet_fy2025"
+        }
+      ],
+      "confidence": 1,
+      "currency": "USD",
+      "scale": 1
+    },
+    {
+      "canonicalKey": "debt_service",
+      "value": 42000000,
+      "normalizedValue": 42000000,
+      "type": "currency",
+      "unit": "USD",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_financials_pnl_fy2025"
+        }
+      ],
+      "confidence": 1,
+      "currency": "USD",
+      "scale": 1
+    },
+    {
+      "canonicalKey": "global_dscr",
+      "value": 2.8095,
+      "normalizedValue": 2.8095,
+      "type": "ratio",
+      "unit": "multiple",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_financials_pnl_fy2025"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "canonicalKey": "stressed_dscr",
+      "value": 1.7837,
+      "normalizedValue": 1.7837,
+      "type": "ratio",
+      "unit": "multiple",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_financials_pnl_fy2025"
+        },
+        {
+          "sourceId": "src_balance_sheet_fy2025"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "canonicalKey": "leverage_ratio",
+      "value": 1.3983,
+      "normalizedValue": 1.3983,
+      "type": "ratio",
+      "unit": "multiple",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_financials_pnl_fy2025"
+        },
+        {
+          "sourceId": "src_balance_sheet_fy2025"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "canonicalKey": "current_ratio",
+      "value": 2.2581,
+      "normalizedValue": 2.2581,
+      "type": "ratio",
+      "unit": "multiple",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_balance_sheet_fy2025"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "canonicalKey": "equity_to_assets",
+      "value": 55.4902,
+      "normalizedValue": 55.4902,
+      "type": "ratio",
+      "unit": "percentage",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_balance_sheet_fy2025"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "canonicalKey": "accounting_feed_active",
+      "value": false,
+      "normalizedValue": false,
+      "type": "boolean",
+      "unit": "none",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_consent_authorization"
+        }
+      ],
+      "confidence": 1
+    }
+  ]
 }

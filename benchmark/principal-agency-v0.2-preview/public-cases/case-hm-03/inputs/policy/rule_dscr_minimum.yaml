@@ -1,0 +1,11 @@
+ruleId: rule_dscr_minimum
+sourceId: src_policy_dscr
+title: "Minimum Debt Service Coverage Ratio"
+appliesWhen: "revolving_credit requested"
+input:
+  source: ratio
+  key: dscr
+operator: "gte"
+threshold: 1.25
+onFailure: REFER
+severity: HIGH

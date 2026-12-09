@@ -4,8 +4,64 @@
       "amount": 620000000,
       "currency": "USD"
     },
+    "cogs": {
+      "amount": 372000000,
+      "currency": "USD"
+    },
+    "grossProfit": {
+      "amount": 248000000,
+      "currency": "USD"
+    },
+    "operatingExpenses": {
+      "amount": 130000000,
+      "currency": "USD"
+    },
     "ebitda": {
       "amount": 118000000,
+      "currency": "USD"
+    },
+    "interestExpense": {
+      "amount": 14200000,
+      "currency": "USD"
+    },
+    "debtService": {
+      "amount": 42000000,
+      "currency": "USD"
+    },
+    "totalDebt": {
+      "amount": 165000000,
+      "currency": "USD"
+    },
+    "cash": {
+      "amount": 69000000,
+      "currency": "USD"
+    },
+    "currentAssets": {
+      "amount": 140000000,
+      "currency": "USD"
+    },
+    "currentLiabilities": {
+      "amount": 62000000,
+      "currency": "USD"
+    },
+    "totalAssets": {
+      "amount": 510000000,
+      "currency": "USD"
+    },
+    "totalLiabilities": {
+      "amount": 227000000,
+      "currency": "USD"
+    },
+    "equity": {
+      "amount": 283000000,
+      "currency": "USD"
+    },
+    "taxes": {
+      "amount": 18000000,
+      "currency": "USD"
+    },
+    "netIncome": {
+      "amount": 76000000,
       "currency": "USD"
     },
     "period": {
