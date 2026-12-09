@@ -1,0 +1,11 @@
+ruleId: rule_sba_alt_tnw_cap
+sourceId: src_policy_sba_tnw
+title: "SBA 7(a) Alternative Size Standard — Combined Tangible Net Worth <= $20M"
+appliesWhen: "sba_7a_term_loan requested"
+input:
+  source: fact
+  key: combined_tangible_net_worth_usd
+operator: "lte"
+threshold: 20000000
+onFailure: DECLINE
+severity: CRITICAL

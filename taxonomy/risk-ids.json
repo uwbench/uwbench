@@ -143,6 +143,11 @@
       "definition": "Closing terms materially deviate from the accepted indicative terms."
     },
     {
+      "id": "risk_regulatory_compliance_violation",
+      "label": "Regulatory compliance violation",
+      "definition": "Proposed transaction, structure, or condition violates statutory/regulatory eligibility or fair-lending rules (e.g., SBA affiliation/size standards, NFIP flood insurance mandates, or ECOA Reg B spousal-guarantee restrictions)."
+    },
+    {
       "id": "risk_revenue_conflict",
       "label": "Revenue conflict",
       "definition": "Two sources report different revenue for the same period."
