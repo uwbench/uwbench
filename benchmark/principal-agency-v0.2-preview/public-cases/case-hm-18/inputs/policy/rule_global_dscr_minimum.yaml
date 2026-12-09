@@ -1,0 +1,11 @@
+ruleId: rule_global_dscr_minimum
+sourceId: src_policy_global_dscr
+title: "Minimum Consolidated Global Debt Service Coverage Ratio"
+appliesWhen: "term_loan requested with affiliated OpCo/PropCo"
+input:
+  source: ratio
+  key: dscr
+operator: "gte"
+threshold: 1.25
+onFailure: CONDITION
+severity: HIGH
