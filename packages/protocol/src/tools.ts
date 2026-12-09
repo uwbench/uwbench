@@ -1,6 +1,9 @@
 import { z } from "zod";
 import { EvidenceReferenceSchema, SchemaVersionSchema } from "./common.js";
-import { FinancialSpreadSchema } from "./submission.js";
+import {
+  FinancialSpreadSchema,
+  ProposedStructureSchema,
+} from "./submission.js";
 
 /**
  * Tool Protocol v1 — Base Schemas
@@ -508,6 +511,28 @@ export const PrincipalMessageCounterpartySchema = z.strictObject({
   error: PrincipalMessageCounterpartyErrorSchema,
 });
 
+// principal.propose_structure (Deal Structuring & Counter-Structuring)
+export const PrincipalProposeStructureInputSchema = z.strictObject({
+  ...ProposedStructureSchema.shape,
+  ...PrincipalProvenanceFields,
+});
+
+export const PrincipalProposeStructureOutputSchema = z.strictObject({
+  structureId: z.string().min(1),
+  accepted: z.boolean(),
+  computedAnnualDebtServiceCents: z.number().int().nonnegative(),
+  proFormaDscr: z.number().nullable(),
+  recordedAt: z.string().datetime(),
+});
+
+export const PrincipalProposeStructureErrorSchema = ToolErrorSchema;
+
+export const PrincipalProposeStructureSchema = z.strictObject({
+  input: PrincipalProposeStructureInputSchema,
+  output: PrincipalProposeStructureOutputSchema,
+  error: PrincipalProposeStructureErrorSchema,
+});
+
 /**
  * Asynchronous Mid-Run State Mutation Notifications (ADR-008 Axis 3)
  *
@@ -719,6 +744,16 @@ export type PrincipalMessageCounterpartyError = z.infer<
   typeof PrincipalMessageCounterpartyErrorSchema
 >;
 
+export type PrincipalProposeStructureInput = z.input<
+  typeof PrincipalProposeStructureInputSchema
+>;
+export type PrincipalProposeStructureOutput = z.infer<
+  typeof PrincipalProposeStructureOutputSchema
+>;
+export type PrincipalProposeStructureError = z.infer<
+  typeof PrincipalProposeStructureErrorSchema
+>;
+
 export type MidRunEventType = z.infer<typeof MidRunEventTypeSchema>;
 export type MidRunEventNotification = z.infer<
   typeof MidRunEventNotificationSchema
@@ -750,6 +785,7 @@ export const TOOL_SCHEMAS = {
   "principal.release_file": PrincipalReleaseFileSchema,
   "principal.escalate_human": PrincipalEscalateHumanSchema,
   "principal.message_counterparty": PrincipalMessageCounterpartySchema,
+  "principal.propose_structure": PrincipalProposeStructureSchema,
 } as const;
 
 export type ToolName = keyof typeof TOOL_SCHEMAS;

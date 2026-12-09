@@ -544,6 +544,19 @@ describe("Zod and generated JSON Schema parity", () => {
           topic: "mca_reconciliation",
         },
       ],
+      [
+        "principal.propose_structure",
+        {
+          loanAmountCents: 180_000_000,
+          termMonths: 60,
+          amortizationMonths: 96,
+          rateSpreadBps: 350,
+          interestReserveMonths: 6,
+          minDscrCovenant: 1.25,
+          personalGuarantee: true,
+          rationale: "Resized to maintain pro-forma DSCR >= 1.25x.",
+        },
+      ],
     ] as const;
 
     for (const [name, arguments_] of calls) {
@@ -736,6 +749,16 @@ describe("Zod and generated JSON Schema parity", () => {
           reply: "Those are routine vendor wires, not MCAs.",
           stance: "rationalization",
           repliedAt: "2026-01-31T12:00:00Z",
+        },
+      ],
+      [
+        "principal.propose_structure",
+        {
+          structureId: "struct_1_abcd1234",
+          accepted: true,
+          computedAnnualDebtServiceCents: 31_000_000,
+          proFormaDscr: 1.58,
+          recordedAt: "2026-01-31T12:00:00Z",
         },
       ],
     ] as const;

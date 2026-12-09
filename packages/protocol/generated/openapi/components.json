@@ -316,6 +316,18 @@
         "$ref": "../json-schema/tools/PrincipalMessageCounterpartyError.json",
         "description": "Error for principal.message_counterparty"
       },
+      "PrincipalProposeStructureInput": {
+        "$ref": "../json-schema/tools/PrincipalProposeStructureInput.json",
+        "description": "Input for principal.propose_structure"
+      },
+      "PrincipalProposeStructureOutput": {
+        "$ref": "../json-schema/tools/PrincipalProposeStructureOutput.json",
+        "description": "Output for principal.propose_structure"
+      },
+      "PrincipalProposeStructureError": {
+        "$ref": "../json-schema/tools/PrincipalProposeStructureError.json",
+        "description": "Error for principal.propose_structure"
+      },
       "MidRunEventType": {
         "$ref": "../json-schema/tools/MidRunEventType.json",
         "description": "Asynchronous mid-run state mutation event type (ADR-008)"
@@ -395,6 +407,10 @@
       "Decision": {
         "$ref": "../json-schema/submission/Decision.json",
         "description": "Canonical underwriting decision"
+      },
+      "ProposedStructure": {
+        "$ref": "../json-schema/submission/ProposedStructure.json",
+        "description": "Proposed credit facility structure and counter-structuring terms"
       },
       "Memo": {
         "$ref": "../json-schema/submission/Memo.json",

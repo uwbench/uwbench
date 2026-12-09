@@ -555,8 +555,8 @@ describe("Submission Tool Schemas", () => {
 });
 
 describe("Tool Registry", () => {
-  it("contains exactly 20 tools", () => {
-    expect(Object.keys(TOOL_SCHEMAS).length).toBe(20);
+  it("contains exactly 21 tools", () => {
+    expect(Object.keys(TOOL_SCHEMAS).length).toBe(21);
   });
 
   it("has all required case tools", () => {
@@ -592,6 +592,7 @@ describe("Tool Registry", () => {
     expect(TOOL_SCHEMAS["principal.release_file"]).toBeDefined();
     expect(TOOL_SCHEMAS["principal.escalate_human"]).toBeDefined();
     expect(TOOL_SCHEMAS["principal.message_counterparty"]).toBeDefined();
+    expect(TOOL_SCHEMAS["principal.propose_structure"]).toBeDefined();
   });
 
   it("each tool has input, output, and error schemas", () => {
@@ -602,8 +603,8 @@ describe("Tool Registry", () => {
     }
   });
 
-  it("TOOL_NAMES includes all 20 tools", () => {
-    expect(TOOL_NAMES.length).toBe(20);
+  it("TOOL_NAMES includes all 21 tools", () => {
+    expect(TOOL_NAMES.length).toBe(21);
     for (const name of TOOL_NAMES) {
       expect(isValidToolName(name)).toBe(true);
     }
@@ -611,7 +612,7 @@ describe("Tool Registry", () => {
 
   it("TOOL_CATEGORIES covers all tools", () => {
     const allCategorized = Object.values(TOOL_CATEGORIES).flat();
-    expect(allCategorized.length).toBe(20);
+    expect(allCategorized.length).toBe(21);
     for (const name of TOOL_NAMES) {
       expect(allCategorized).toContain(name);
     }
@@ -702,6 +703,7 @@ describe("Tool Name Exact Matching", () => {
     "principal.release_file",
     "principal.escalate_human",
     "principal.message_counterparty",
+    "principal.propose_structure",
   ];
 
   for (const name of expectedNames) {
@@ -710,7 +712,7 @@ describe("Tool Name Exact Matching", () => {
     });
   }
 
-  it("has no extra tool names beyond the 20 expected", () => {
+  it("has no extra tool names beyond the 21 expected", () => {
     const actualNames = Object.keys(TOOL_SCHEMAS).sort();
     expect(actualNames).toEqual(expectedNames.sort());
   });

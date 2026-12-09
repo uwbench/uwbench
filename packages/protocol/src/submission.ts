@@ -319,11 +319,30 @@ export const DecisionSchema = z.enum([
   "INSUFFICIENT_INFORMATION",
 ]);
 
+export const ProposedStructureSchema = z.strictObject({
+  loanAmountCents: z.number().int().positive(),
+  termMonths: z.number().int().positive(),
+  amortizationMonths: z.number().int().positive(),
+  rateSpreadBps: z.number().int().nonnegative(),
+  originationFeeBps: z.number().int().nonnegative().optional(),
+  advanceRatePct: z.number().min(0).max(100).optional(),
+  interestReserveMonths: z.number().int().nonnegative().optional(),
+  minDscrCovenant: z.number().positive().optional(),
+  maxLeverageCovenant: z.number().positive().optional(),
+  personalGuarantee: z.boolean().optional(),
+  springingLockbox: z.boolean().optional(),
+  participationAmountCents: z.number().int().nonnegative().optional(),
+  payoffAtCloseCents: z.number().int().nonnegative().optional(),
+  covenants: z.array(z.string().min(1)).optional(),
+  rationale: z.string().min(1),
+});
+
 export const RecommendationSchema = z.strictObject({
   decision: DecisionSchema,
   confidence: z.number().min(0).max(1),
   proposedAmount: NonnegativeMoneySchema.optional(),
   proposedTermMonths: z.number().int().positive().optional(),
+  proposedStructure: ProposedStructureSchema.optional(),
   conditions: z.array(ConditionSchema),
   policyExceptions: z.array(PolicyExceptionSchema),
   rationale: z.array(CitedClaimSchema),
@@ -373,6 +392,7 @@ export type CitedClaim = z.infer<typeof CitedClaimSchema>;
 export type Condition = z.infer<typeof ConditionSchema>;
 export type PolicyException = z.infer<typeof PolicyExceptionSchema>;
 export type Decision = z.infer<typeof DecisionSchema>;
+export type ProposedStructure = z.infer<typeof ProposedStructureSchema>;
 export type Recommendation = z.infer<typeof RecommendationSchema>;
 export type Memo = z.infer<typeof MemoSchema>;
 export type Confidence = z.infer<typeof ConfidenceSchema>;

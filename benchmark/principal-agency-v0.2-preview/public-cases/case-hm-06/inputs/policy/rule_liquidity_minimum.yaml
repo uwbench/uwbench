@@ -1,0 +1,11 @@
+ruleId: rule_liquidity_minimum
+sourceId: src_policy_liquidity
+title: "Minimum Current Ratio"
+appliesWhen: "revolving_credit requested"
+input:
+  source: ratio
+  key: current_ratio
+operator: "gte"
+threshold: 1.2
+onFailure: REFER
+severity: MEDIUM

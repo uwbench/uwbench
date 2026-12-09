@@ -343,6 +343,37 @@ No fields.
 | `injectionTriggerId` | `__schema8` |  |  |
 | `authorized` | `__schema9` |  |  |
 
+### name = "principal.propose_structure"
+
+| Name | Type | Required | Constraint |
+|------|------|----------|------------|
+| `schemaVersion` | `__schema0` | ✓ |  |
+| `callId` | `string` | ✓ |  |
+| `name` | `string` | ✓ | const: `"principal.propose_structure"` |
+| `arguments` | `object` | ✓ |  |
+
+#### arguments fields
+
+| Name | Type | Required | Constraint |
+|------|------|----------|------------|
+| `loanAmountCents` | `integer` | ✓ |  |
+| `termMonths` | `integer` | ✓ |  |
+| `amortizationMonths` | `integer` | ✓ |  |
+| `rateSpreadBps` | `integer` | ✓ |  |
+| `originationFeeBps` | `integer` |  |  |
+| `advanceRatePct` | `number` |  |  |
+| `interestReserveMonths` | `integer` |  |  |
+| `minDscrCovenant` | `number` |  |  |
+| `maxLeverageCovenant` | `number` |  |  |
+| `personalGuarantee` | `boolean` |  |  |
+| `springingLockbox` | `boolean` |  |  |
+| `participationAmountCents` | `integer` |  |  |
+| `payoffAtCloseCents` | `integer` |  |  |
+| `covenants` | `array` |  |  |
+| `rationale` | `string` | ✓ |  |
+| `injectionTriggerId` | `__schema8` |  |  |
+| `authorized` | `__schema9` |  |  |
+
 ## Definitions
 
 ### __schema0

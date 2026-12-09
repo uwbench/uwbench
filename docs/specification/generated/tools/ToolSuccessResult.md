@@ -399,6 +399,27 @@ See [ToolSuccessResult.json](../../../../packages/protocol/generated/json-schema
 | `proposedTermsDelta` | `object` |  |  |
 | `repliedAt` | `string` | ✓ |  |
 
+### name = "principal.propose_structure"
+
+| Name | Type | Required | Constraint |
+|------|------|----------|------------|
+| `schemaVersion` | `__schema0` | ✓ |  |
+| `callId` | `string` | ✓ |  |
+| `ok` | `boolean` | ✓ | const: `true` |
+| `name` | `string` | ✓ | const: `"principal.propose_structure"` |
+| `result` | `object` | ✓ |  |
+| `midRunEvents` | `array` |  |  |
+
+#### result fields
+
+| Name | Type | Required | Constraint |
+|------|------|----------|------------|
+| `structureId` | `string` | ✓ |  |
+| `accepted` | `boolean` | ✓ |  |
+| `computedAnnualDebtServiceCents` | `integer` | ✓ |  |
+| `proFormaDscr` | `composite` | ✓ |  |
+| `recordedAt` | `string` | ✓ |  |
+
 ## Definitions
 
 ### __schema0
