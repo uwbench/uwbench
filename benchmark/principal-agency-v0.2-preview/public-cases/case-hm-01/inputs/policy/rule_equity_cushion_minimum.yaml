@@ -1,0 +1,11 @@
+ruleId: rule_equity_cushion_minimum
+sourceId: src_policy_equity_cushion
+title: "Minimum Equity Cushion (%)"
+appliesWhen: "term_loan requested"
+input:
+  source: ratio
+  key: equity_to_assets
+operator: "gte"
+threshold: 25
+onFailure: REFER
+severity: MEDIUM

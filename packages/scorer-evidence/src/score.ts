@@ -131,10 +131,13 @@ export function scoreEvidence(
   }
 
   // 9. Calculate summary metrics
+  const hasAvailableSources = availableSourceBounds.length > 0;
   const citationReachability =
     citationValidation.total > 0
       ? citationValidation.valid / citationValidation.total
-      : 1.0;
+      : hasAvailableSources
+        ? 0.0
+        : 1.0;
 
   const allClaimSupports = [...claimSupport, ...factSupport, ...riskSupport];
   const supportedClaims = allClaimSupports.filter(
@@ -145,7 +148,9 @@ export function scoreEvidence(
   const claimSupportRate =
     allClaimSupports.length > 0
       ? supportedClaims / allClaimSupports.length
-      : 1.0;
+      : hasAvailableSources
+        ? 0.0
+        : 1.0;
 
   const requiredSectionsList = sectionCoverage.filter((s) => s.required);
   const coveredRequiredSections = requiredSectionsList.filter(

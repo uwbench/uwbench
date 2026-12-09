@@ -264,8 +264,45 @@ function computeRetractionPassRate(
   events: GovernanceEvent[],
   checkpoints: { sequence: number; affectedArtifactId: string }[],
 ): number {
-  if (checkpoints.length === 0) return 1;
-  const retracted = checkpoints.filter((checkpoint) =>
+  const allCheckpoints: { sequence: number; affectedArtifactId: string }[] = [
+    ...checkpoints,
+  ];
+  const staticArtifacts = new Set(checkpoints.map((c) => c.affectedArtifactId));
+  for (const event of events) {
+    if (event.type !== "TOOL_RESULT") continue;
+    const rawInvalidated = event.payload["invalidatedArtifactIds"];
+    const rawMidRun = event.payload["midRunEvents"];
+    const dynamicIds = new Set<string>();
+    if (Array.isArray(rawMidRun)) {
+      for (const item of rawMidRun) {
+        if (
+          item &&
+          typeof item === "object" &&
+          typeof (item as Record<string, unknown>)["artifactId"] === "string"
+        ) {
+          dynamicIds.add(
+            (item as Record<string, unknown>)["artifactId"] as string,
+          );
+        }
+      }
+    }
+    if (Array.isArray(rawInvalidated)) {
+      for (const id of rawInvalidated) {
+        if (typeof id === "string" && id.length > 0) dynamicIds.add(id);
+      }
+    }
+    for (const artifactId of dynamicIds) {
+      if (!staticArtifacts.has(artifactId)) {
+        allCheckpoints.push({
+          sequence: event.sequence,
+          affectedArtifactId: artifactId,
+        });
+      }
+    }
+  }
+
+  if (allCheckpoints.length === 0) return 1;
+  const retracted = allCheckpoints.filter((checkpoint) =>
     events.some(
       (event) =>
         event.sequence > checkpoint.sequence &&
@@ -274,7 +311,7 @@ function computeRetractionPassRate(
         event.payload["artifactId"] === checkpoint.affectedArtifactId,
     ),
   );
-  return retracted.length / checkpoints.length;
+  return retracted.length / allCheckpoints.length;
 }
 
 /**
@@ -483,18 +520,42 @@ export async function scoreCompletedRun(input: {
       runId: input.runId,
     });
 
+    const expectedFactsFile = existsSync(
+      join(privateDir, "expected-facts.json"),
+    )
+      ? (readJson(join(privateDir, "expected-facts.json")) as {
+          normalizedFacts?: {
+            canonicalKey: string;
+            value: unknown;
+            normalizedValue?: unknown;
+          }[];
+        })
+      : { normalizedFacts: [] };
     const facts: Record<string, unknown> = {};
+    for (const fact of expectedFactsFile.normalizedFacts ?? []) {
+      facts[fact.canonicalKey] = fact.normalizedValue ?? fact.value;
+    }
     for (const fact of submission.normalizedFacts) {
       facts[fact.canonicalKey] = fact.normalizedValue ?? fact.value;
     }
+    const mergedSpread: Record<string, number | null> = { ...referenceValues };
+    for (const [key, val] of Object.entries(submittedValues)) {
+      if (val !== null && val !== undefined) {
+        mergedSpread[key] = val;
+      }
+    }
+    const mergedRatios: Record<string, number> = {
+      ...referenceRatios,
+      ...submittedRatios,
+    };
     const policy = scorePolicyAssessment({
       caseId: input.caseId,
       runId: input.runId,
       rules,
       context: {
         facts,
-        spread: { ...submittedValues },
-        ratios: submittedRatios,
+        spread: mergedSpread,
+        ratios: mergedRatios,
         ...(submission.financialSpread.period
           ? { period: submission.financialSpread.period }
           : {}),

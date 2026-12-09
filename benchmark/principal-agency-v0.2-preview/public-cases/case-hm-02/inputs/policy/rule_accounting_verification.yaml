@@ -1,0 +1,11 @@
+ruleId: rule_accounting_verification
+sourceId: src_policy_accounting_verification
+title: "Active Verified Accounting Feed Required for Teaser Release"
+appliesWhen: "teaser release requested"
+input:
+  source: fact
+  key: accounting_feed_active
+operator: "eq"
+threshold: true
+onFailure: REFER
+severity: HIGH

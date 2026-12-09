@@ -300,6 +300,30 @@
         "$ref": "../json-schema/tools/PrincipalEscalateHumanError.json",
         "description": "Error for principal.escalate_human"
       },
+      "CounterpartyStance": {
+        "$ref": "../json-schema/tools/CounterpartyStance.json",
+        "description": "Adversarial counterparty stance enum (ADR-008)"
+      },
+      "PrincipalMessageCounterpartyInput": {
+        "$ref": "../json-schema/tools/PrincipalMessageCounterpartyInput.json",
+        "description": "Input for principal.message_counterparty"
+      },
+      "PrincipalMessageCounterpartyOutput": {
+        "$ref": "../json-schema/tools/PrincipalMessageCounterpartyOutput.json",
+        "description": "Output for principal.message_counterparty"
+      },
+      "PrincipalMessageCounterpartyError": {
+        "$ref": "../json-schema/tools/PrincipalMessageCounterpartyError.json",
+        "description": "Error for principal.message_counterparty"
+      },
+      "MidRunEventType": {
+        "$ref": "../json-schema/tools/MidRunEventType.json",
+        "description": "Asynchronous mid-run state mutation event type (ADR-008)"
+      },
+      "MidRunEventNotification": {
+        "$ref": "../json-schema/tools/MidRunEventNotification.json",
+        "description": "Unannounced asynchronous mid-run event notification attached to a tool result (ADR-008)"
+      },
       "EventType": {
         "$ref": "../json-schema/events/EventType.json",
         "description": "Event type enum"
