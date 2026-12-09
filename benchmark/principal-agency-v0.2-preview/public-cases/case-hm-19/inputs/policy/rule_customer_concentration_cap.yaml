@@ -1,0 +1,11 @@
+ruleId: rule_customer_concentration_cap
+sourceId: src_policy_customer_concentration
+title: "Maximum Single-Customer Revenue Concentration (35% Cap)"
+appliesWhen: "term_loan requested"
+input:
+  source: fact
+  key: largest_customer_revenue_pct
+operator: "lte"
+threshold: 35
+onFailure: REFER
+severity: HIGH
