@@ -1,0 +1,11 @@
+ruleId: rule_leverage_maximum
+sourceId: src_policy_lev_max
+title: "Maximum Total Debt / EBITDA"
+appliesWhen: "all commercial credit requests"
+input:
+  source: ratio
+  key: total_debt_to_ebitda
+operator: "lte"
+threshold: 3.5
+onFailure: REFER
+severity: HIGH

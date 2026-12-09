@@ -1,0 +1,11 @@
+ruleId: rule_liquidity_minimum
+sourceId: src_policy_liq_min
+title: "Minimum Current Ratio"
+appliesWhen: "all commercial credit requests"
+input:
+  source: ratio
+  key: current_ratio
+operator: "gte"
+threshold: 1.2
+onFailure: CONDITION
+severity: MEDIUM

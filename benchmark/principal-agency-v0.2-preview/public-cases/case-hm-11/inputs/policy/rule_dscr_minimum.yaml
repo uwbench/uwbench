@@ -1,0 +1,11 @@
+ruleId: rule_dscr_minimum
+sourceId: src_policy_dscr_min
+title: "Minimum Debt Service Coverage Ratio"
+appliesWhen: "all commercial credit requests"
+input:
+  source: ratio
+  key: dscr
+operator: "gte"
+threshold: 1.25
+onFailure: REFER
+severity: HIGH

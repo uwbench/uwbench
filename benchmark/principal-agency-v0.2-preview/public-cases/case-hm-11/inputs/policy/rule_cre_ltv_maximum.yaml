@@ -1,0 +1,11 @@
+ruleId: rule_cre_ltv_maximum
+sourceId: src_policy_cre_ltv_max
+title: "Maximum CRE + Equipment As-Is LTV"
+appliesWhen: "CRE and equipment term loans"
+input:
+  source: fact
+  key: revised_as_requested_ltv
+operator: "lte"
+threshold: 0.75
+onFailure: CONDITION
+severity: HIGH

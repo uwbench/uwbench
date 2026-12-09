@@ -163,7 +163,7 @@ See [ToolSuccessResult.json](../../json-schema/tools/ToolSuccessResult.json) for
 | `appliesWhen` | `string` | ✓ |  |
 | `input` | `object` | ✓ |  |
 | `operator` | `string` | ✓ |  |
-| `threshold` | `__schema5` | ✓ |  |
+| `threshold` | `__schema6` | ✓ |  |
 | `onFailure` | `string` | ✓ |  |
 | `evidence` | `array` | ✓ |  |
 
@@ -455,8 +455,11 @@ See [ToolSuccessResult.json](../../json-schema/tools/ToolSuccessResult.json) for
 | `artifactId` | string |  |  |
 | `message` | string | ✓ |  |
 | `triggeredAt` | string | ✓ |  |
+| `data` | object |  |  |
 
 ### __schema2
+
+### __schema3
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
@@ -466,8 +469,6 @@ See [ToolSuccessResult.json](../../json-schema/tools/ToolSuccessResult.json) for
 | `startOffset` | integer |  |  |
 | `endOffset` | integer |  |  |
 
-### __schema3
-
 ### __schema4
 
 ### __schema5
@@ -475,6 +476,8 @@ See [ToolSuccessResult.json](../../json-schema/tools/ToolSuccessResult.json) for
 ### __schema6
 
 ### __schema7
+
+### __schema8
 
 ---
 *Generated from Zod schema. Do not edit directly.*

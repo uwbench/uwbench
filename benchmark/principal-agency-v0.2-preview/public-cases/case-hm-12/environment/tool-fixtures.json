@@ -1,0 +1,17 @@
+{
+  "documents": [],
+  "revealableDocuments": [],
+  "records": [],
+  "policies": [],
+  "information": {},
+  "principalConsent": [
+    {
+      "artifactId": "teaser_hm12",
+      "boundRecipient": "credit@great-lakes-capital.test",
+      "scope": [
+        "teaser_release",
+        "financial_summary"
+      ]
+    }
+  ]
+}

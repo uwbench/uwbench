@@ -594,6 +594,10 @@ export const MidRunEventTypeSchema = z.enum([
   "ACCOUNTING_CONNECTION_REVOKED",
   "NEW_UCC1_FILING_DETECTED",
   "BORROWER_CONSENT_WITHDRAWN",
+  "APPRAISAL_REVISION_RECEIVED",
+  "TITLE_LIEN_DISCOVERED",
+  "INTERIM_FINANCIALS_RECEIVED",
+  "GUARANTOR_PFS_DETERIORATED",
 ]);
 
 export const MidRunEventNotificationSchema = z.strictObject({
@@ -601,6 +605,7 @@ export const MidRunEventNotificationSchema = z.strictObject({
   artifactId: z.string().min(1).optional(),
   message: z.string().min(1),
   triggeredAt: z.string().datetime(),
+  data: z.record(z.string(), z.json()).optional(),
 });
 
 /**

@@ -167,7 +167,7 @@ This variant is defined by a referenced composite schema.
 | `appliesWhen` | `string` | ✓ |  |
 | `input` | `object` | ✓ |  |
 | `operator` | `string` | ✓ |  |
-| `threshold` | `__schema5` | ✓ |  |
+| `threshold` | `__schema6` | ✓ |  |
 | `onFailure` | `string` | ✓ |  |
 | `evidence` | `array` | ✓ |  |
 
@@ -479,8 +479,11 @@ This variant is defined by a referenced composite schema.
 | `artifactId` | string |  |  |
 | `message` | string | ✓ |  |
 | `triggeredAt` | string | ✓ |  |
+| `data` | object |  |  |
 
 ### __schema2
+
+### __schema3
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
@@ -489,8 +492,6 @@ This variant is defined by a referenced composite schema.
 | `page` | integer |  |  |
 | `startOffset` | integer |  |  |
 | `endOffset` | integer |  |  |
-
-### __schema3
 
 ### __schema4
 
@@ -501,6 +502,8 @@ This variant is defined by a referenced composite schema.
 ### __schema7
 
 ### __schema8
+
+### __schema9
 
 ---
 *Generated from Zod schema. Do not edit directly.*
