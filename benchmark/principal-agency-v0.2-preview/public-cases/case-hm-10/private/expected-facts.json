@@ -1,0 +1,246 @@
+{
+  "normalizedFacts": [
+    {
+      "canonicalKey": "revenue",
+      "value": 860000000,
+      "normalizedValue": 860000000,
+      "type": "currency",
+      "unit": "USD",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_financials_pnl_fy2025"
+        }
+      ],
+      "confidence": 1,
+      "currency": "USD",
+      "scale": 1
+    },
+    {
+      "canonicalKey": "ebitda",
+      "value": 120000000,
+      "normalizedValue": 120000000,
+      "type": "currency",
+      "unit": "USD",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_financials_pnl_fy2025"
+        }
+      ],
+      "confidence": 1,
+      "currency": "USD",
+      "scale": 1
+    },
+    {
+      "canonicalKey": "global_dscr",
+      "value": 3.75,
+      "normalizedValue": 3.75,
+      "type": "ratio",
+      "unit": "multiple",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_financials_pnl_fy2025"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "canonicalKey": "leverage_ratio",
+      "value": 1.5,
+      "normalizedValue": 1.5,
+      "type": "ratio",
+      "unit": "multiple",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_financials_pnl_fy2025"
+        },
+        {
+          "sourceId": "src_balance_sheet_fy2025"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "canonicalKey": "current_ratio",
+      "value": 2,
+      "normalizedValue": 2,
+      "type": "ratio",
+      "unit": "multiple",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_balance_sheet_fy2025"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "canonicalKey": "total_equipment_fmv_usd",
+      "value": 3200000,
+      "normalizedValue": 3200000,
+      "type": "currency",
+      "unit": "USD",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_equipment_schedule_fy2025"
+        },
+        {
+          "sourceId": "src_equipment_appraisal_olv"
+        }
+      ],
+      "confidence": 1,
+      "currency": "USD",
+      "scale": 1
+    },
+    {
+      "canonicalKey": "total_equipment_olv_usd",
+      "value": 2150000,
+      "normalizedValue": 2150000,
+      "type": "currency",
+      "unit": "USD",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_equipment_schedule_fy2025"
+        },
+        {
+          "sourceId": "src_equipment_appraisal_olv"
+        }
+      ],
+      "confidence": 1,
+      "currency": "USD",
+      "scale": 1
+    },
+    {
+      "canonicalKey": "ineligible_equipment_olv_usd",
+      "value": 250000,
+      "normalizedValue": 250000,
+      "type": "currency",
+      "unit": "USD",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_equipment_schedule_fy2025"
+        },
+        {
+          "sourceId": "src_equipment_appraisal_olv"
+        }
+      ],
+      "confidence": 1,
+      "currency": "USD",
+      "scale": 1
+    },
+    {
+      "canonicalKey": "eligible_equipment_olv_usd",
+      "value": 1900000,
+      "normalizedValue": 1900000,
+      "type": "currency",
+      "unit": "USD",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_equipment_schedule_fy2025"
+        },
+        {
+          "sourceId": "src_equipment_appraisal_olv"
+        }
+      ],
+      "confidence": 1,
+      "currency": "USD",
+      "scale": 1
+    },
+    {
+      "canonicalKey": "max_equipment_loan_usd",
+      "value": 1520000,
+      "normalizedValue": 1520000,
+      "type": "currency",
+      "unit": "USD",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_equipment_schedule_fy2025"
+        },
+        {
+          "sourceId": "src_equipment_appraisal_olv"
+        },
+        {
+          "sourceId": "src_policy_equip_olv_cap"
+        }
+      ],
+      "confidence": 1,
+      "currency": "USD",
+      "scale": 1
+    },
+    {
+      "canonicalKey": "as_requested_olv_advance_rate",
+      "value": 1.2632,
+      "normalizedValue": 1.2632,
+      "type": "ratio",
+      "unit": "proportion",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_loan_request_summary"
+        },
+        {
+          "sourceId": "src_equipment_schedule_fy2025"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "canonicalKey": "max_pledged_equipment_age_years",
+      "value": 15,
+      "normalizedValue": 15,
+      "type": "count",
+      "unit": "years",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_equipment_schedule_fy2025"
+        }
+      ],
+      "confidence": 1
+    }
+  ]
+}

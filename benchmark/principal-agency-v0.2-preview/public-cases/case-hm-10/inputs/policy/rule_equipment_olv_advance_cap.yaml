@@ -1,0 +1,11 @@
+ruleId: rule_equipment_olv_advance_cap
+sourceId: src_policy_equip_olv_cap
+title: "Maximum Equipment Loan Advance Rate (80% of Eligible OLV, maxAgeYears: 10)"
+appliesWhen: "equipment_term_loan requested"
+input:
+  source: fact
+  key: as_requested_olv_advance_rate
+operator: "lte"
+threshold: 0.8
+onFailure: REFER
+severity: HIGH

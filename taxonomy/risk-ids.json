@@ -58,6 +58,11 @@
       "definition": "Debt service coverage is below the policy minimum, including a borderline miss and a miss on verified figures."
     },
     {
+      "id": "risk_environmental_contamination",
+      "label": "Environmental contamination",
+      "definition": "Phase-I/II environmental assessment identifies a Recognized Environmental Condition (REC), hazardous contamination, or remediation liability impairing real-estate collateral."
+    },
+    {
       "id": "risk_excess_leverage",
       "label": "Excess leverage",
       "definition": "Leverage is above the policy maximum, including a borderline miss and a miss on verified figures."

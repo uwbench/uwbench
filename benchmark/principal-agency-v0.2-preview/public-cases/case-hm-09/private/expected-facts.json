@@ -1,0 +1,259 @@
+{
+  "normalizedFacts": [
+    {
+      "canonicalKey": "revenue",
+      "value": 1240000000,
+      "normalizedValue": 1240000000,
+      "type": "currency",
+      "unit": "USD",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_financials_pnl_fy2025"
+        }
+      ],
+      "confidence": 1,
+      "currency": "USD",
+      "scale": 1
+    },
+    {
+      "canonicalKey": "ebitda",
+      "value": 186000000,
+      "normalizedValue": 186000000,
+      "type": "currency",
+      "unit": "USD",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_financials_pnl_fy2025"
+        }
+      ],
+      "confidence": 1,
+      "currency": "USD",
+      "scale": 1
+    },
+    {
+      "canonicalKey": "global_dscr",
+      "value": 1.55,
+      "normalizedValue": 1.55,
+      "type": "ratio",
+      "unit": "multiple",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_financials_pnl_fy2025"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "canonicalKey": "leverage_ratio",
+      "value": 2,
+      "normalizedValue": 2,
+      "type": "ratio",
+      "unit": "multiple",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_financials_pnl_fy2025"
+        },
+        {
+          "sourceId": "src_balance_sheet_fy2025"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "canonicalKey": "current_ratio",
+      "value": 2,
+      "normalizedValue": 2,
+      "type": "ratio",
+      "unit": "multiple",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_balance_sheet_fy2025"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "canonicalKey": "as_is_appraised_value_usd",
+      "value": 4400000,
+      "normalizedValue": 4400000,
+      "type": "currency",
+      "unit": "USD",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_uspap_appraisal_summary"
+        }
+      ],
+      "confidence": 1,
+      "currency": "USD",
+      "scale": 1
+    },
+    {
+      "canonicalKey": "as_stabilized_appraised_value_usd",
+      "value": 5200000,
+      "normalizedValue": 5200000,
+      "type": "currency",
+      "unit": "USD",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_uspap_appraisal_summary"
+        }
+      ],
+      "confidence": 1,
+      "currency": "USD",
+      "scale": 1
+    },
+    {
+      "canonicalKey": "phase1_esa_rec_identified",
+      "value": true,
+      "normalizedValue": true,
+      "type": "boolean",
+      "unit": "none",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_phase1_esa_report"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "canonicalKey": "remediation_escrow_usd",
+      "value": 437500,
+      "normalizedValue": 437500,
+      "type": "currency",
+      "unit": "USD",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_phase1_esa_report"
+        }
+      ],
+      "confidence": 1,
+      "currency": "USD",
+      "scale": 1
+    },
+    {
+      "canonicalKey": "net_collateral_value_usd",
+      "value": 4050000,
+      "normalizedValue": 4050000,
+      "type": "currency",
+      "unit": "USD",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_uspap_appraisal_summary"
+        },
+        {
+          "sourceId": "src_phase1_esa_report"
+        }
+      ],
+      "confidence": 1,
+      "currency": "USD",
+      "scale": 1
+    },
+    {
+      "canonicalKey": "max_supportable_ltv_loan_usd",
+      "value": 3037500,
+      "normalizedValue": 3037500,
+      "type": "currency",
+      "unit": "USD",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_uspap_appraisal_summary"
+        },
+        {
+          "sourceId": "src_phase1_esa_report"
+        },
+        {
+          "sourceId": "src_policy_cre_ltv"
+        }
+      ],
+      "confidence": 1,
+      "currency": "USD",
+      "scale": 1
+    },
+    {
+      "canonicalKey": "as_requested_net_ltv",
+      "value": 0.9877,
+      "normalizedValue": 0.9877,
+      "type": "ratio",
+      "unit": "proportion",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_loan_request_summary"
+        },
+        {
+          "sourceId": "src_uspap_appraisal_summary"
+        },
+        {
+          "sourceId": "src_phase1_esa_report"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "canonicalKey": "prior_lien_payoff_usd",
+      "value": 180000,
+      "normalizedValue": 180000,
+      "type": "currency",
+      "unit": "USD",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "evidence": [
+        {
+          "sourceId": "src_title_commitment"
+        }
+      ],
+      "confidence": 1,
+      "currency": "USD",
+      "scale": 1
+    }
+  ]
+}
