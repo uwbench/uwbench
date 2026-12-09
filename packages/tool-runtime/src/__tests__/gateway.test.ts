@@ -506,6 +506,13 @@ describe("ToolGateway", () => {
           borrowerGroupId: "grp_default_borrower",
         },
       ],
+      [
+        "counterparty.get_reliability_ledger",
+        {
+          entityName: "Default Commercial Advisors",
+          role: "broker",
+        },
+      ],
     ];
     expect(calls.map(([name]) => name).sort()).toEqual([...TOOL_NAMES].sort());
 

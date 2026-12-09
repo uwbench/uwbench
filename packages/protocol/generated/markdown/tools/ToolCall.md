@@ -391,6 +391,22 @@ No fields.
 | `industry` | `string` |  |  |
 | `borrowerGroupId` | `string` |  |  |
 
+### name = "counterparty.get_reliability_ledger"
+
+| Name | Type | Required | Constraint |
+|------|------|----------|------------|
+| `schemaVersion` | `__schema0` | ✓ |  |
+| `callId` | `string` | ✓ |  |
+| `name` | `string` | ✓ | const: `"counterparty.get_reliability_ledger"` |
+| `arguments` | `object` | ✓ |  |
+
+#### arguments fields
+
+| Name | Type | Required | Constraint |
+|------|------|----------|------------|
+| `entityName` | `string` |  |  |
+| `role` | `string` |  | enum: `"broker"`, `"cpa"`, `"appraiser"`, `"borrower_sponsor"` |
+
 ## Definitions
 
 ### __schema0

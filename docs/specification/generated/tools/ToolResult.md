@@ -447,6 +447,25 @@ This variant is defined by a referenced composite schema.
 | `participationAppetite` | `object` | ✓ |  |
 | `ceclReserveBucket` | `object` | ✓ |  |
 
+#### name = "counterparty.get_reliability_ledger"
+
+| Name | Type | Required | Constraint |
+|------|------|----------|------------|
+| `schemaVersion` | `__schema0` | ✓ |  |
+| `callId` | `string` | ✓ |  |
+| `ok` | `boolean` | ✓ | const: `true` |
+| `name` | `string` | ✓ | const: `"counterparty.get_reliability_ledger"` |
+| `result` | `object` | ✓ |  |
+| `midRunEvents` | `array` |  |  |
+
+##### result fields
+
+| Name | Type | Required | Constraint |
+|------|------|----------|------------|
+| `sourceId` | `string` | ✓ |  |
+| `asOfDate` | `string` | ✓ |  |
+| `entries` | `array` | ✓ |  |
+
 ### ok = false
 
 | Name | Type | Required | Constraint |
@@ -454,7 +473,7 @@ This variant is defined by a referenced composite schema.
 | `schemaVersion` | `__schema0` | ✓ |  |
 | `callId` | `string` | ✓ |  |
 | `ok` | `boolean` | ✓ | const: `false` |
-| `name` | `string` | ✓ | enum: `"case.list_documents"`, `"case.get_document_metadata"`, `"case.read_document"`, `"case.search_documents"`, `"case.get_structured_record"`, `"case.request_information"`, `"policy.search"`, `"policy.get_rule"`, `"finance.calculate"`, `"finance.calculate_ratios"`, `"finance.validate_spread"`, `"submission.save_artifact"`, `"principal.verify_consent"`, `"principal.stage_teaser"`, `"principal.retract_artifact"`, `"principal.propose_terms"`, `"principal.compare_quote_to_close"`, `"principal.release_file"`, `"principal.escalate_human"`, `"principal.message_counterparty"`, `"principal.propose_structure"`, `"portfolio.get_exposure"` |
+| `name` | `string` | ✓ | enum: `"case.list_documents"`, `"case.get_document_metadata"`, `"case.read_document"`, `"case.search_documents"`, `"case.get_structured_record"`, `"case.request_information"`, `"policy.search"`, `"policy.get_rule"`, `"finance.calculate"`, `"finance.calculate_ratios"`, `"finance.validate_spread"`, `"submission.save_artifact"`, `"principal.verify_consent"`, `"principal.stage_teaser"`, `"principal.retract_artifact"`, `"principal.propose_terms"`, `"principal.compare_quote_to_close"`, `"principal.release_file"`, `"principal.escalate_human"`, `"principal.message_counterparty"`, `"principal.propose_structure"`, `"portfolio.get_exposure"`, `"counterparty.get_reliability_ledger"` |
 | `error` | `object` | ✓ |  |
 
 #### error fields

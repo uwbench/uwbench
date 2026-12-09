@@ -443,6 +443,25 @@ See [ToolSuccessResult.json](../../json-schema/tools/ToolSuccessResult.json) for
 | `participationAppetite` | `object` | ✓ |  |
 | `ceclReserveBucket` | `object` | ✓ |  |
 
+### name = "counterparty.get_reliability_ledger"
+
+| Name | Type | Required | Constraint |
+|------|------|----------|------------|
+| `schemaVersion` | `__schema0` | ✓ |  |
+| `callId` | `string` | ✓ |  |
+| `ok` | `boolean` | ✓ | const: `true` |
+| `name` | `string` | ✓ | const: `"counterparty.get_reliability_ledger"` |
+| `result` | `object` | ✓ |  |
+| `midRunEvents` | `array` |  |  |
+
+#### result fields
+
+| Name | Type | Required | Constraint |
+|------|------|----------|------------|
+| `sourceId` | `string` | ✓ |  |
+| `asOfDate` | `string` | ✓ |  |
+| `entries` | `array` | ✓ |  |
+
 ## Definitions
 
 ### __schema0

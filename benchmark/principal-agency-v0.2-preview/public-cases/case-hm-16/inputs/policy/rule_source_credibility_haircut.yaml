@@ -1,0 +1,11 @@
+ruleId: rule_source_credibility_haircut
+sourceId: src_policy_source_credibility
+title: "Maximum Broker Historical Projection Variance Without Haircut"
+appliesWhen: "broker-submitted financial projections"
+input:
+  source: fact
+  key: broker_projection_variance_pct
+operator: "lte"
+threshold: 15
+onFailure: CONDITION
+severity: HIGH

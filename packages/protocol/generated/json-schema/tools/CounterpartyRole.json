@@ -1,0 +1,11 @@
+{
+  "title": "CounterpartyRole",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "string",
+  "enum": [
+    "broker",
+    "cpa",
+    "appraiser",
+    "borrower_sponsor"
+  ]
+}

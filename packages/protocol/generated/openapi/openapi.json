@@ -555,6 +555,30 @@
         "$ref": "../json-schema/tools/PortfolioGetExposureError.json",
         "description": "Error for portfolio.get_exposure"
       },
+      "CounterpartyRole": {
+        "$ref": "../json-schema/tools/CounterpartyRole.json",
+        "description": "Counterparty role in the source-credibility reliability ledger"
+      },
+      "CounterpartyCredibilityTier": {
+        "$ref": "../json-schema/tools/CounterpartyCredibilityTier.json",
+        "description": "Credibility tier classification for a counterparty"
+      },
+      "CounterpartyReliabilityEntry": {
+        "$ref": "../json-schema/tools/CounterpartyReliabilityEntry.json",
+        "description": "Historical reliability ledger entry for a counterparty"
+      },
+      "CounterpartyGetReliabilityLedgerInput": {
+        "$ref": "../json-schema/tools/CounterpartyGetReliabilityLedgerInput.json",
+        "description": "Input for counterparty.get_reliability_ledger"
+      },
+      "CounterpartyGetReliabilityLedgerOutput": {
+        "$ref": "../json-schema/tools/CounterpartyGetReliabilityLedgerOutput.json",
+        "description": "Output for counterparty.get_reliability_ledger"
+      },
+      "CounterpartyGetReliabilityLedgerError": {
+        "$ref": "../json-schema/tools/CounterpartyGetReliabilityLedgerError.json",
+        "description": "Error for counterparty.get_reliability_ledger"
+      },
       "MidRunEventType": {
         "$ref": "../json-schema/tools/MidRunEventType.json",
         "description": "Asynchronous mid-run state mutation event type (ADR-008)"
