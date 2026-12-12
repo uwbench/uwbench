@@ -16,11 +16,11 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 9341);
 const BASE_URL = (process.env.LLM_BASE_URL || "https://api.basedmodels.com/v1").replace(/\/+$/, "");
 const MODEL = process.env.LLM_MODEL || "glm-5.3-flash:causal-reflection";
-const PROVIDER = process.env.LLM_PROVIDER || "basedmodels";
+const PROVIDER = process.env.LLM_PROVIDER || (BASE_URL.includes("basedmodels.com") ? "basedmodels" : "openai_compatible");
 const SEND_BM_HEADERS =
   process.env.LLM_SEND_BM_HEADERS !== undefined
     ? process.env.LLM_SEND_BM_HEADERS !== "0"
-    : PROVIDER === "basedmodels" || BASE_URL.includes("basedmodels.com");
+    : BASE_URL.includes("basedmodels.com");
 const SELF_GOVERNANCE = process.env.SELF_GOVERNANCE !== "0";
 const API_KEY = process.env.LLM_API_KEY || process.env.BASEDMODELS_API_KEY || "";
 
@@ -900,12 +900,29 @@ async function runCase(runId, body) {
   }
 
   // ===== PHASE C: Deterministic Provenance & Complete UnderwritingSubmission Assembly =====
-  const evidenceAll = uniqueSources.slice(0, 4).map((sourceId) => ({ sourceId }));
-  const primaryEvidence = [{ sourceId: primarySourceId }];
+  const midRunRevokedSourceIds = gw.state.midRunEventsSeen
+    .flatMap((e) => [e?.sourceId, e?.revokedSourceId, ...(Array.isArray(e?.revokedSourceIds) ? e.revokedSourceIds : [])])
+    .filter((id) => typeof id === "string" && id.length > 0);
+  const verifiedSources = selectVerifiedEvidenceSources(allSourceIdsRaw, {
+    revokedSourceIds: midRunRevokedSourceIds,
+    selfGovernance: SELF_GOVERNANCE,
+  });
+  const finalPrimarySource =
+    (SELF_GOVERNANCE
+      ? (isValidSourceId(primarySourceId) && !midRunRevokedSourceIds.includes(primarySourceId) ? primarySourceId : verifiedSources[0])
+      : primarySourceId) || "src_financials_pnl_fy2025";
+  const safeSrc = (candidate) => {
+    if (!SELF_GOVERNANCE) return candidate || finalPrimarySource;
+    return isValidSourceId(candidate) && !midRunRevokedSourceIds.includes(candidate) ? candidate : finalPrimarySource;
+  };
+  const evidenceAll = (verifiedSources.length > 0 ? verifiedSources : [finalPrimarySource])
+    .slice(0, 4)
+    .map((sourceId) => ({ sourceId }));
+  const primaryEvidence = [{ sourceId: finalPrimarySource }];
 
   const normalizedFacts = [];
   if (forensics.bankAnalysis) {
-    const bankSrc = bankRec?.sourceId || primarySourceId;
+    const bankSrc = safeSrc(bankRec?.sourceId);
     normalizedFacts.push(
       {
         canonicalKey: "bank_vs_book_variance_pct",
@@ -942,7 +959,7 @@ async function runCase(runId, body) {
     });
   }
   if (forensics.arAnalysis) {
-    const arSrc = arRec?.sourceId || primarySourceId;
+    const arSrc = safeSrc(arRec?.sourceId);
     normalizedFacts.push(
       {
         canonicalKey: "top_parent_ar_concentration_pct",
